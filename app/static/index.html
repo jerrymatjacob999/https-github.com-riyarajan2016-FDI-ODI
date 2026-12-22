@@ -24,6 +24,7 @@
 
   <nav class="tabs" role="tablist">
     <button class="tab active" data-tab="deals" role="tab" aria-selected="true">Deals</button>
+    <button class="tab" data-tab="rms" role="tab" aria-selected="false">RM mapping</button>
     <button class="tab" data-tab="sources" role="tab" aria-selected="false">Sources</button>
   </nav>
 
@@ -42,6 +43,8 @@
           <button data-dir="">All</button>
         </div>
         <input id="search" type="search" placeholder="Search company, investor, keyword…" aria-label="Search">
+        <select id="rmFilter" aria-label="Relationship Manager"><option value="">All RMs</option></select>
+        <select id="stateFilter" aria-label="State / UT"><option value="">All states</option></select>
         <select id="sourceFilter" aria-label="Source"><option value="">All sources</option></select>
         <select id="daysFilter" aria-label="Period">
           <option value="7">Last 7 days</option>
@@ -53,6 +56,25 @@
       </div>
 
       <div id="deals" class="deals" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-rms" class="tab-panel" hidden>
+      <div class="add-source">
+        <h2>Deals by Relationship Manager</h2>
+        <p class="hint">Each deal is geo-tagged to the Indian state or union territory of its Indian side (the Indian
+          company's base, or where the investment goes) and assigned to that state's RM.
+          Click an RM to see their deals. Counts follow the period chosen on the Deals tab.</p>
+        <div id="rmCards" class="rm-cards"></div>
+      </div>
+      <div class="add-source">
+        <h2>State / UT to RM mapping</h2>
+        <p class="hint" id="rmMappingHint">The mapping is kept in the file <code>rm_mapping.json</code>.</p>
+        <a id="editRmLink" class="btn" target="_blank" rel="noopener noreferrer" hidden>Edit RM mapping on GitHub</a>
+      </div>
+      <table class="sources">
+        <thead><tr><th>State / Union Territory</th><th>Mapped RM</th><th>Deals</th></tr></thead>
+        <tbody id="rmTableBody"></tbody>
+      </table>
     </section>
 
     <section id="tab-sources" class="tab-panel" hidden>
@@ -94,6 +116,10 @@
           <span class="type"></span>
           <span class="source"></span>
           <time></time>
+        </div>
+        <div class="geo">
+          <span class="loc"></span>
+          <span class="rm"></span>
         </div>
         <h3><a class="title" target="_blank" rel="noopener noreferrer"></a></h3>
         <p class="summary"></p>

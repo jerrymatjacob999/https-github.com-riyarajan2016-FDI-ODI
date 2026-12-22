@@ -14,6 +14,7 @@ from dataclasses import dataclass, field
 from typing import Optional
 
 from .config import settings
+from .geo import geotag
 
 # ---------------------------------------------------------------- amounts
 
@@ -378,6 +379,8 @@ class Extraction:
     amount_inr_cr: Optional[float] = None
     summary: str = ""
     extractor: str = "rules"
+    state: Optional[str] = None  # Indian state / UT the deal is geo-tagged to
+    city: Optional[str] = None
 
 
 def make_summary(description: str, paragraphs: list[str], fallback: str = "", max_chars: int = 320) -> str:
@@ -497,6 +500,7 @@ def extract(title: str, description: str = "", text: str = "", paragraphs: list[
         first_paragraph = paragraphs[0] if paragraphs else text[:600]
         amount = parse_amount(title) or parse_amount(description) or parse_amount(first_paragraph)
     direction = classify_direction(entities, full_text, deal_type)
+    state, city = geotag(title, description, text)
     has_deal_signal = bool(DEAL_TERMS.search(title) or DEAL_TERMS.search(description))
     explicit = bool(FDI_TERMS.search(full_text) or ODI_TERMS.search(full_text))
     noise = bool(NOISE_TERMS.search(title))
@@ -515,4 +519,6 @@ def extract(title: str, description: str = "", text: str = "", paragraphs: list[
         amount_inr_cr=amount.inr_cr if amount else None,
         summary=make_summary(description, paragraphs, fallback=title),
         extractor="rules",
+        state=state,
+        city=city,
     )

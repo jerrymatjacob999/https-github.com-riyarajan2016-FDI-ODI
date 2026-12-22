@@ -25,8 +25,12 @@ import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from . import db
+from concurrent.futures import ThreadPoolExecutor
+
+from . import db, pipeline, rm
 from .config import BASE_DIR, settings
+from .fetcher import FetchError, fetch_article
+from .geo import geotag
 from .pipeline import run_scan
 from .sources import InvalidSourceURL, validate_url
 
@@ -79,6 +83,41 @@ def sources_branch() -> str:
     return ref if ref and os.getenv("GITHUB_REF_TYPE", "branch") == "branch" else "main"
 
 
+def backfill_locations(deals: list[dict]) -> None:
+    """Geo-tag deals saved before geo-tagging existed (no "state" key), once.
+
+    The article is read again for its full text; if that fails, the headline and
+    summary are used. Deals already tagged (even as unknown) are left alone.
+    """
+    todo = [d for d in deals if "state" not in d]
+    if not todo:
+        return
+
+    def tag(deal: dict) -> None:
+        text = ""
+        try:
+            text = fetch_article(client, deal["url"]).text
+        except FetchError as exc:
+            log.info("Backfill fetch failed for %s: %s", deal["url"], exc)
+        deal["state"], deal["city"] = geotag(deal.get("title") or "", deal.get("summary") or "", text)
+
+    with pipeline.make_client() as client:
+        with ThreadPoolExecutor(max_workers=settings.fetch_workers) as pool:
+            list(pool.map(tag, todo))
+    log.info("Geo-tagged %d saved deals", len(todo))
+
+
+def rm_summary(deals: list[dict]) -> dict:
+    counts: dict[str, dict[str, int]] = {}
+    for d in deals:
+        for label in d["rm_labels"]:
+            c = counts.setdefault(label, {"total": 0, "FDI": 0, "ODI": 0})
+            c["total"] += 1
+            if d["direction"] in ("FDI", "ODI"):
+                c[d["direction"]] += 1
+    return {"states": rm.load_mapping(), "rms": rm.all_rms(), "counts": counts}
+
+
 def _cutoff(days: int) -> str:
     return (datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0).isoformat()
 
@@ -100,9 +139,11 @@ def build(data_dir: Path, site_dir: Path | None, sources_file: Path, scan: bool 
 
     # Restore earlier results.
     previous = _read_json(data_dir / "deals.json", [])
+    derived = ("id", "indian_entities", "foreign_entities", "other_entities", "rms", "rm_labels")
+    previous = [{k: v for k, v in d.items() if k not in derived} for d in previous]
+    if scan:
+        backfill_locations(previous)
     for deal in previous:
-        deal = {k: v for k, v in deal.items()
-                if k not in ("id", "indian_entities", "foreign_entities", "other_entities")}
         deal["source_id"] = ids_by_name.get(deal.get("source_name"))
         db.insert_deal(deal)
     seen = _read_json(data_dir / "seen_urls.json", {})
@@ -150,6 +191,8 @@ def build(data_dir: Path, site_dir: Path | None, sources_file: Path, scan: bool 
         "repo_url": f"{server}/{repo}" if repo else "",
         "workflow_url": f"{server}/{repo}/actions/workflows/scan.yml" if repo else "",
         "edit_sources_url": f"{server}/{repo}/edit/{branch}/sources.json" if repo else "",
+        "edit_rm_mapping_url": f"{server}/{repo}/edit/{branch}/rm_mapping.json" if repo else "",
+        "rm_mapping": rm_summary(deals),
     }
     _write_json(data_dir / "status.json", status)
 

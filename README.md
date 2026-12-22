@@ -93,6 +93,34 @@ Two extractors are available (`EXTRACTOR` in `.env`):
 
 Amounts are converted with the fixed rates in `.env` (`USD_INR_RATE`, `EUR_INR_RATE`, `GBP_INR_RATE`).
 
+## Location and Relationship Managers (RMs)
+
+Every deal is geo-tagged to the Indian state or union territory of its Indian side:
+the Indian company's base ("Bengaluru-based Zeta") or where the money goes ("a plant in Gujarat").
+Phrases like "*X*-based" or "headquartered in *X*" win; otherwise the first Indian city or state in the
+headline, standfirst, then article is used. About 150 cities and the usual alternative spellings
+(Bangalore, Gurgaon, Bombay, Orissa…) are recognised. With `EXTRACTOR=claude`, Claude picks the state.
+
+Each state's RM comes from **`rm_mapping.json`**:
+
+```json
+"Karnataka": ["Kamal"],
+"Maharashtra": ["Sumit", "Raghwendra"],
+"Goa": []
+```
+
+A state with several RMs shows the deal to each of them; an empty list shows as *Unassigned*.
+Editing the file (on GitHub: open it, click the pencil, **Commit changes**) re-assigns all deals at the
+next build; no rescan is needed.
+
+On the dashboard:
+- each deal shows its location and RM;
+- the **RM** and **State** filters on the Deals tab narrow the list (and the CSV export) to one RM or state,
+  including *Unassigned states* and *No location found*;
+- the **RM mapping** tab shows each RM's deal count (click one to see their deals) and the state → RM table.
+
+Deals saved before this feature are geo-tagged once, by reading their articles again, on the next GitHub run.
+
 ## Snapshots
 
 `SNAPSHOT_MODE=image` (default) shows the article's own preview image (`og:image`).
@@ -107,9 +135,10 @@ playwright install chromium
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/api/deals?direction=FDI,ODI&q=&source_id=&days=30` | List deals |
+| GET | `/api/deals?direction=FDI,ODI&q=&source_id=&days=30&rm=Kamal&state=Karnataka` | List deals (`rm` and `state` also take `Unassigned` / `No location`) |
 | GET | `/api/deals.csv?…` | Same, as CSV |
 | GET | `/api/stats?days=30` | Counts and disclosed value by direction |
+| GET | `/api/rm-mapping?days=30` | State → RM mapping, RM list, deal counts per RM |
 | POST | `/api/refresh` `{ "source_id": optional }` | Start a scan now |
 | GET | `/api/status` | Running state, last scan, next scheduled scan |
 | GET / POST | `/api/sources` `{ "url", "name" }` | List or add sources |
@@ -123,6 +152,8 @@ app/
   pipeline.py       one scan: list items -> pre-filter -> fetch article -> extract -> store
   fetcher.py        RSS/Atom parsing, feed discovery, page-link fallback, article parsing
   extractor.py      rule-based extraction (amounts, entities, origin, FDI/ODI)
+  geo.py            geo-tagging to an Indian state / UT and city
+  rm.py             state -> RM mapping from rm_mapping.json
   llm_extractor.py  optional Claude extraction with a JSON schema
   scheduler.py      daily refresh and startup catch-up
   snapshot.py       optional page screenshots
@@ -131,6 +162,7 @@ app/
   github_build.py   scan + build the static site for GitHub Pages
   static/           the dashboard (HTML, CSS, JS); works with the server or as a static site
 sources.json        sources scanned by the GitHub Action
+rm_mapping.json     which RM covers each state / union territory
 data/               saved results of the GitHub Action (deals, seen articles, status)
 .github/workflows/  scan.yml (daily scan + Pages deploy), tests.yml
 tests/              tests that run offline against fixture pages

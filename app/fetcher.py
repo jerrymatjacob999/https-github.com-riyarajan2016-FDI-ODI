@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -202,6 +203,29 @@ def _meta(soup: BeautifulSoup, *names: str) -> str:
     return ""
 
 
+def _ld_article_body(soup: BeautifulSoup) -> str:
+    """The articleBody of a schema.org NewsArticle/Article in JSON-LD, if any."""
+    def walk(node):
+        if isinstance(node, list):
+            for item in node:
+                yield from walk(item)
+        elif isinstance(node, dict):
+            if isinstance(node.get("articleBody"), str):
+                yield node["articleBody"]
+            yield from walk(node.get("@graph", []))
+
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or "")
+        except ValueError:
+            continue
+        for body in walk(data):
+            body = BeautifulSoup(body, "lxml").get_text("\n") if "<" in body else body
+            if body.strip():
+                return body.strip()
+    return ""
+
+
 def parse_article(html: str, url: str) -> Article:
     soup = BeautifulSoup(html, "lxml")
     title = _meta(soup, "og:title", "twitter:title") or (soup.title.get_text(strip=True) if soup.title else "")
@@ -212,14 +236,25 @@ def parse_article(html: str, url: str) -> Article:
         time_tag = soup.find("time", attrs={"datetime": True})
         published = _to_iso(time_tag["datetime"]) if time_tag else None
 
-    for tag in soup(["script", "style", "noscript", "nav", "footer", "header", "aside", "form"]):
+    ld_body = _ld_article_body(soup)
+    for tag in soup(["script", "style", "noscript"]):
         tag.decompose()
     container = soup.find("article") or soup.find("main") or soup.body or soup
+    # Drop page furniture inside the article, but never the article's own ancestors:
+    # some sites (Inc42) render the whole page inside a <header>/<nav> element.
+    for tag in container.find_all(["nav", "footer", "header", "aside", "form"]):
+        tag.decompose()
+    if container is soup.body or container is soup:
+        for tag in soup(["nav", "footer", "header", "aside", "form"]):
+            tag.decompose()
     paragraphs = []
     for p in container.find_all("p"):
         text = re.sub(r"\s+", " ", p.get_text(" ", strip=True))
         if len(text) >= 40:
             paragraphs.append(text)
+    if ld_body and len(ld_body) > len(" ".join(paragraphs)):
+        paragraphs = [t for t in (re.sub(r"\s+", " ", x).strip() for x in re.split(r"\n\s*\n|\s{3,}", ld_body))
+                      if len(t) >= 40] or paragraphs
     text = "\n".join(paragraphs)[: settings.article_max_chars]
 
     return Article(

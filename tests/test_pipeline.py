@@ -113,3 +113,23 @@ def test_api_sources_and_deals(monkeypatch):
         assert client.get("/api/stats").json()["total"] == 0
         assert client.get("/api/deals.csv").text.startswith("Published,Direction")
         assert client.get("/").status_code == 200
+
+
+def test_parse_article_inside_header_and_json_ld():
+    from app.fetcher import parse_article
+
+    # The whole page sits inside <header><nav> (as on Inc42); a separate <header> inside the article is noise.
+    html = """<html><body><nav class="navbar"><header>
+      <ul><li><p>Menu promo text that is long enough to look like a paragraph here</p></li></ul>
+      <article><header><p>Byline block that should be dropped from the article text</p></header>
+        <p>New Delhi-based Kharesiya Brands has raised Rs 20 Cr in its first institutional round.</p>
+      </article></header></nav></body></html>"""
+    a = parse_article(html, "https://x.test/a")
+    assert a.paragraphs == ["New Delhi-based Kharesiya Brands has raised Rs 20 Cr in its first institutional round."]
+
+    ld = """<html><head><script type="application/ld+json">
+      [{"@type": "NewsArticle", "articleBody": "Mumbai-based PayKaro has raised $25 million in a Series B round.\\n\\nThe round was led by Tiger Global and will fund expansion."}]
+      </script></head><body><article><p>Short teaser that is just over forty chars long.</p></article></body></html>"""
+    a = parse_article(ld, "https://x.test/b")
+    assert a.paragraphs[0].startswith("Mumbai-based PayKaro")
+    assert len(a.paragraphs) == 2

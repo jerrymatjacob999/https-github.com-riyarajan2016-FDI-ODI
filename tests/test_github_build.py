@@ -1,0 +1,53 @@
+import json
+
+from app import fetcher, github_build, pipeline
+from tests.test_pipeline import ROUTES, make_transport
+
+
+def write_sources(path, sources):
+    path.write_text(json.dumps({"help": "x", "sources": sources}))
+
+
+def test_load_sources_validates_and_dedupes(tmp_path):
+    f = tmp_path / "sources.json"
+    write_sources(f, [
+        {"name": "A", "url": "https://news.test/feed/"},
+        {"name": "A again", "url": "https://news.test/feed/"},
+        {"name": "Local", "url": "http://localhost/"},
+        {"name": "Paused", "url": "news2.test", "enabled": False},
+    ])
+    sources, problems = github_build.load_sources(f)
+    assert [s["name"] for s in sources] == ["A", "Paused"]
+    assert sources[1]["url"] == "https://news2.test" and sources[1]["enabled"] is False
+    assert len(problems) == 1 and problems[0].startswith("Local")
+
+
+def test_build_scans_saves_and_keeps_results(tmp_path, monkeypatch):
+    monkeypatch.setattr(pipeline, "make_client", lambda transport=None: fetcher.make_client(make_transport(ROUTES)))
+    monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
+    monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    sources = tmp_path / "sources.json"
+    write_sources(sources, [{"name": "Test News", "url": "https://news.test/feed/", "category": "news"}])
+    data, site = tmp_path / "data", tmp_path / "site"
+
+    status = github_build.build(data, site, sources)
+    deals = json.loads((data / "deals.json").read_text())
+    assert status["new_deals"] == 2 and len(deals) == 2
+    assert status["last_run"]["trigger"] == "scheduled"
+    assert status["workflow_url"] == "https://github.com/owner/repo/actions/workflows/scan.yml"
+    assert status["edit_sources_url"] == "https://github.com/owner/repo/edit/main/sources.json"
+    assert status["sources"][0]["last_status"].startswith("ok via feed")
+    seen = json.loads((data / "seen_urls.json").read_text())
+    assert "https://news.test/2026/12/sleep-tips/" in seen  # irrelevant article remembered
+
+    # Static site: dashboard in static mode with relative paths, plus the data.
+    html = (site / "index.html").read_text()
+    assert '<meta name="app-mode" content="static">' in html
+    assert 'src="./app.js"' in html and 'href="./styles.css"' in html and "/static/" not in html
+    assert json.loads((site / "data" / "deals.json").read_text()) == deals
+    assert (site / ".nojekyll").exists()
+
+    # Next day: saved deals are kept, seen articles are not fetched again.
+    status = github_build.build(data, site, sources)
+    assert status["new_deals"] == 0 and status["last_run"]["articles_checked"] == 0
+    assert len(json.loads((data / "deals.json").read_text())) == 2

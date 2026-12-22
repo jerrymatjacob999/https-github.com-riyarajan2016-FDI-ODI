@@ -1,0 +1,10 @@
+{
+  "help": "Sources scanned every day. To add a website, copy one of the blocks below, change the name and url, and commit. Set enabled to false to pause a source. A url can be a news site's home page, a section page or an RSS feed.",
+  "sources": [
+    { "name": "VCCircle", "url": "https://www.vccircle.com/", "category": "news", "enabled": true },
+    { "name": "Inc42", "url": "https://inc42.com/feed/", "category": "news", "enabled": true },
+    { "name": "Entrackr", "url": "https://entrackr.com/", "category": "news", "enabled": true },
+    { "name": "PIB (Press Information Bureau)", "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3", "category": "government", "enabled": true },
+    { "name": "RBI Press Releases", "url": "https://www.rbi.org.in/pressreleases_rss.xml", "category": "government", "enabled": true }
+  ]
+}

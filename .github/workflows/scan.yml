@@ -1,0 +1,72 @@
+name: Scan news and publish dashboard
+
+on:
+  schedule:
+    - cron: "23 1 * * *"   # every day at 06:53 IST (01:23 UTC)
+  workflow_dispatch:        # "Run workflow" button = manual refresh
+  push:
+    branches: [main]
+    paths:                  # editing sources.json (or the app) starts a scan
+      - sources.json
+      - app/**
+      - requirements.txt
+      - .github/workflows/scan.yml
+
+permissions:
+  contents: write   # save data/*.json back to the repository
+  pages: write      # publish to GitHub Pages
+  id-token: write
+
+concurrency:
+  group: scan-and-publish
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Scan sources and build site
+        env:
+          EXTRACTOR: ${{ vars.EXTRACTOR || 'rules' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SCHEDULE_TEXT: "daily at 06:53 IST"
+        run: python -m app.github_build --site-dir _site
+
+      - name: Save results to the repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/deals.json data/status.json data/seen_urls.json
+          if git diff --cached --quiet; then
+            echo "No changes to save"
+            exit 0
+          fi
+          git commit -m "Update deals $(date -u +'%Y-%m-%d %H:%M UTC')"
+          for attempt in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          echo "Could not push results" && exit 1
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

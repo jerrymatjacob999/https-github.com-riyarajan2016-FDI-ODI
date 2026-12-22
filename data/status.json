@@ -1,0 +1,68 @@
+{
+ "generated_at": "2026-12-22T02:45:39+00:00",
+ "last_run": {
+  "id": 1,
+  "trigger": "sources changed",
+  "started_at": "2026-12-22T02:44:01+00:00",
+  "finished_at": "2026-12-22T02:45:39+00:00",
+  "status": "partial",
+  "new_deals": 22,
+  "articles_checked": 58,
+  "errors": [
+   "PIB (Press Information Bureau): https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3: HTTP 403"
+  ]
+ },
+ "new_deals": 22,
+ "errors": [
+  "PIB (Press Information Bureau): https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3: HTTP 403"
+ ],
+ "source_problems": [],
+ "sources": [
+  {
+   "name": "VCCircle",
+   "url": "https://www.vccircle.com/",
+   "category": "news",
+   "enabled": 1,
+   "last_scanned_at": "2026-12-22T02:45:34+00:00",
+   "last_status": "ok via page links: 72 items, 14 checked, 2 deals"
+  },
+  {
+   "name": "Inc42",
+   "url": "https://inc42.com/feed/",
+   "category": "news",
+   "enabled": 1,
+   "last_scanned_at": "2026-12-22T02:45:36+00:00",
+   "last_status": "ok via feed: 24 items, 6 checked, 4 deals"
+  },
+  {
+   "name": "Entrackr",
+   "url": "https://entrackr.com/",
+   "category": "news",
+   "enabled": 1,
+   "last_scanned_at": "2026-12-22T02:45:37+00:00",
+   "last_status": "ok via feed (https://entrackr.com/rss): 50 items, 36 checked, 16 deals"
+  },
+  {
+   "name": "PIB (Press Information Bureau)",
+   "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+   "category": "government",
+   "enabled": 1,
+   "last_scanned_at": "2026-12-22T02:45:38+00:00",
+   "last_status": "error: https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3: HTTP 403"
+  },
+  {
+   "name": "RBI Press Releases",
+   "url": "https://www.rbi.org.in/pressreleases_rss.xml",
+   "category": "government",
+   "enabled": 1,
+   "last_scanned_at": "2026-12-22T02:45:39+00:00",
+   "last_status": "ok via feed: 10 items, 2 checked, 0 deals"
+  }
+ ],
+ "schedule": "daily at 06:53 IST",
+ "extractor": "rules",
+ "usd_inr_rate": 85.0,
+ "repo_url": "https://github.com/jerrymatjacob999/https-github.com-riyarajan2016-FDI-ODI",
+ "workflow_url": "https://github.com/jerrymatjacob999/https-github.com-riyarajan2016-FDI-ODI/actions/workflows/scan.yml",
+ "edit_sources_url": "https://github.com/jerrymatjacob999/https-github.com-riyarajan2016-FDI-ODI/edit/main/sources.json"
+}

@@ -17,7 +17,7 @@ DEFAULT_SOURCES: list[dict[str, str]] = [
     {"name": "Entrackr", "url": "https://entrackr.com/", "category": "news"},
     {
         "name": "PIB (Press Information Bureau)",
-        "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+        "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
         "category": "government",
     },
     {

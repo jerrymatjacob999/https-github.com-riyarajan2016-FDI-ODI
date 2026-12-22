@@ -147,6 +147,15 @@ KNOWN_FOREIGN = {
     "mastercard": "United States", "paypal": "United States", "sequoia capital": "United States",
     "lightspeed venture": "United States", "accel": "United States", "khosla": "United States",
     "gaw capital": "Hong Kong", "investcorp": "Bahrain", "ADQ".lower(): "UAE", "aramco": "Saudi Arabia",
+    "l catterton": "United States", "bertelsmann": "Germany", "jungle ventures": "Singapore",
+    "east ventures": "Indonesia", "openspace": "Singapore", "vertex ventures": "Singapore",
+    "beenext": "Singapore", "rebright": "Japan", "mistletoe": "Japan", "goodwater": "United States",
+    "quona": "United States", "accion": "United States", "omidyar": "United States",
+    "b capital": "United States", "lightspeed": "United States", "sequoia": "United States",
+    "elevar": "United States", "headline": "United States", "antler": "Singapore",
+    "500 global": "United States", "500 startups": "United States", "plug and play": "United States",
+    "gsv ventures": "United States", "westbridge": "Mauritius", "a91 partners": "India",
+    "truecaller": "Sweden", "spotify": "Sweden", "unilever": "United Kingdom", "nestle": "Switzerland",
     "bosch": "Germany", "siemens": "Germany", "sony": "Japan", "ntt": "Japan", "nissan": "Japan",
     "honda": "Japan", "stellantis": "Netherlands", "airbus": "France", "boeing": "United States",
 }
@@ -161,6 +170,12 @@ KNOWN_INDIAN = [
     "indian angel network", "sidbi", "nabard", "nvidia india", "ah ventures", "unicorn india",
     "omnivore", "accel india", "prime venture", "a91", "multiples", "kedaara", "chrys capital",
     "chryscapital", "everstone", "motilal oswal", "iifl", "360 one", "avendus", "sequoia india",
+    "rainmatter", "zerodha", "campus fund", "next bharat ventures", "transition vc", "faad",
+    "nandan capital", "titan capital", "kae capital", "fireside", "gaja capital", "creaegis",
+    "inflexor", "speciale invest", "endiya", "ideaspring", "java capital", "riverwalk",
+    "upgrad", "physicswallah", "indigo", "utkarsh", "enrission", "unicorn india ventures",
+    "iit", "iim", "startup india", "mumbai angels", "chennai angels", "hyderabad angels",
+    "dsp", "kwality wall",
 ]
 
 FOREIGN_SUFFIX_RE = re.compile(r"\b(inc|llc|gmbh|pte|plc|ag|s\.?a\.?|b\.?v\.?|k\.?k\.?|corp|n\.?v\.?|oy|ab)\.?$", re.I)
@@ -207,18 +222,19 @@ NATIONALITY_RE = re.compile(
     rf"^(?P<place>[A-Z][\w.]*(?:\s[A-Z][\w.]*)?)\s+(?:[\w-]+\s+){{0,3}}?(?i:{_GENERIC_WORDS})\s+(?=\w)",
 )
 LEADING_NOISE = re.compile(
-    r"^(?:exclusive|breaking|funding alert|funding|update|report|reports?)\s*[:|-]\s*", re.I
+    r"^(?:\[[^\]]{1,30}\]\s*|(?:exclusive|breaking|funding alert|funding|update|report|reports?)\s*[:|-]\s*)+",
+    re.I,
 )
 # Descriptive words that often precede the actual name ("fintech startup Acme").
 GENERIC_PREFIX = re.compile(
-    rf"^(?:(?:the|a|an)\s+)?(?:[\w-]+\s+){{0,3}}?(?:{_GENERIC_WORDS})\s+(?=[A-Z0-9])",
+    rf"^(?:(?:the|a|an)\s+)?(?:[\w-]+\s+){{0,3}}?(?:{_GENERIC_WORDS})\s+(?=(?-i:[A-Z0-9]))",
     re.I,
 )
 TRAILING_NOISE = re.compile(
     r"(?:,?\s+(?:and|&)\s+others?|,?\s+among others|,?\s+existing investors?|"
     r"\s+in (?:its |a )?(?:seed|pre-seed|pre-series|series|bridge|funding|growth|extended|maiden).*|"
     r"\s+(?:to|for)\s+(?:expand|scale|fuel|boost|strengthen|build|grow|enter|launch|accelerate|develop).*|"
-    r"\s+for\s+(?:US\s?\$|USD|\$|Rs\.?|INR|₹).*|\s+at\s+(?:a\s+)?valuation.*|\s+in\s+(?:a\s+)?(?:deal|round).*)$",
+    r"\s+for\s+(?:US\s?\$|USD|\$|Rs\.?|INR|₹).*|\s+at\s+(?:an?\s+)?(?:[\w.,₹$]+\s+){0,4}valuation.*|\s+in\s+(?:a\s+)?(?:deal|round).*)$",
     re.I,
 )
 
@@ -239,11 +255,18 @@ def _strip_amounts(text: str) -> str:
     return AMOUNT_WORDS_RE.sub("", text)
 
 
+def split_safe(text: str) -> bool:
+    """Names rarely contain commas; 'TaskGenie, creator of hiRobin' keeps only the name."""
+    return "," not in text
+
+
 def _clean_name(raw: str) -> tuple[str, Optional[str], str]:
     """Return (name, origin, country) after removing descriptors around a name."""
     text = LEADING_NOISE.sub("", raw.strip())
     text = TRAILING_NOISE.sub("", text)
-    text = _strip_amounts(text)
+    text = TRAILING_NOISE.sub("", _strip_amounts(text))
+    if not split_safe(text):
+        text = text.split(",")[0]
     origin, country = None, ""
     m = DESCRIPTOR_RE.match(text)
     if m:
@@ -258,7 +281,7 @@ def _clean_name(raw: str) -> tuple[str, Optional[str], str]:
         place_origin, place_country = _place_origin(m.group("place"))
         if place_origin:
             origin, country = place_origin, place_country
-            text = text[len(m.group("place")):].lstrip()
+            text = text[m.end():]
     text = GENERIC_PREFIX.sub("", text)
     if origin is None and text.split(" ")[0].lower() in ("india", "indian"):
         origin, country = "India", "India"
@@ -321,6 +344,22 @@ DEAL_TERMS = re.compile(
 )
 
 
+STRONG_DEAL_TERMS = re.compile(
+    r"\b(?:rais\w*|funding|fund|round|invest\w*|acqui\w*|stake|buyout|merg\w*|joint venture|JV|"
+    r"backs|backed|infus\w*|pumps?|FDI|ODI|seed|series)\b",
+    re.I,
+)
+# Headlines that mention money but are not a new investment deal.
+NOISE_TERMS = re.compile(
+    r"\b(?:IPO|DRHP|shuts? down|shutting down|layoffs?|this week|weekly|roundup|decoding|explains?|"
+    r"files? for|listing|share price|stock|Q[1-4] results|revenue|loss|profit)\b",
+    re.I,
+)
+
+
+UNDISCLOSED_RE = re.compile(r"\bundisclosed\b|\bnot disclosed\b|\bdid not disclose\b", re.I)
+
+
 def is_candidate(title: str, summary: str = "") -> bool:
     """Cheap pre-check before downloading an article."""
     return bool(DEAL_TERMS.search(f"{title} {summary}"))
@@ -343,7 +382,12 @@ class Extraction:
 
 def make_summary(description: str, paragraphs: list[str], fallback: str = "", max_chars: int = 320) -> str:
     """A two-sentence summary taken from the article's own description or first paragraph."""
-    source = description if len(description) >= 60 else (paragraphs[0] if paragraphs else description or fallback)
+    description = re.sub(r"(?<=[.!?])\s+[A-Z][a-z]+$", "", (description or "").strip())  # "... . News"
+    looks_cut = bool(description) and not re.search(r"[.!?\"”’'…)]$", description)
+    if paragraphs and (len(description) < 60 or looks_cut):
+        source = paragraphs[0]
+    else:
+        source = description or fallback
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9₹$\"“])", source.strip())
     summary = " ".join(sentences[:2]).strip()
     if len(summary) > max_chars:
@@ -445,10 +489,21 @@ def extract(title: str, description: str = "", text: str = "", paragraphs: list[
         unique.setdefault(e.name.lower(), e)
     entities = list(unique.values())
 
-    amount = parse_amount(title) or parse_amount(description) or parse_amount(text[:2000])
+    if UNDISCLOSED_RE.search(f"{title} {description}"):
+        amount = parse_amount(title)
+    else:
+        # Title, then standfirst, then only the first paragraph: amounts deeper in an
+        # article are often valuations, earlier rounds or totals, not this deal.
+        first_paragraph = paragraphs[0] if paragraphs else text[:600]
+        amount = parse_amount(title) or parse_amount(description) or parse_amount(first_paragraph)
     direction = classify_direction(entities, full_text, deal_type)
     has_deal_signal = bool(DEAL_TERMS.search(title) or DEAL_TERMS.search(description))
-    relevant = direction in ("FDI", "ODI") or (has_deal_signal and (bool(entities) or amount is not None))
+    explicit = bool(FDI_TERMS.search(full_text) or ODI_TERMS.search(full_text))
+    noise = bool(NOISE_TERMS.search(title))
+    relevant = not noise and (
+        (direction in ("FDI", "ODI") and (deal_type != "other" or explicit))
+        or (has_deal_signal and deal_type != "other" and bool(entities) and bool(STRONG_DEAL_TERMS.search(title)))
+    )
 
     return Extraction(
         relevant=relevant,

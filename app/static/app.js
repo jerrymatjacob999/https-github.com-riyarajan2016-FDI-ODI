@@ -1,7 +1,7 @@
 "use strict";
 
 const state = {
-  direction: "FDI,ODI",
+  direction: "FDI,ODI,Unclear",
   q: "",
   sourceId: "",
   days: "30",

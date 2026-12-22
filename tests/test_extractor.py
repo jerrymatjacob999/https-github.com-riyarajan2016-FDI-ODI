@@ -80,3 +80,46 @@ def test_unrelated_news_is_dropped():
 def test_summary_is_two_sentences():
     text = "First sentence here about the deal. Second one adds detail. Third is dropped."
     assert make_summary(text, []) == "First sentence here about the deal. Second one adds detail."
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Battery Smart files DRHP to raise Rs 1,650 Cr through IPO",
+        "Funding and acquisitions in Indian startups this week [Dec 14- Dec 19]",
+        "Blume-Backed Flash AI To Shut Down After Failing To Raise Fresh Capital",
+        "BharatPe Secures RBI Approval For In-Store And Online Payment Aggregation",
+    ],
+)
+def test_money_headlines_that_are_not_deals_are_dropped(title):
+    assert not extract(title).relevant
+
+
+def test_name_cleanup_from_real_headlines():
+    e = extract("[Update] PhysicsWallah Picks Up 30% Stake In College Vidya For ₹60 Cr")
+    assert {x["name"] for x in e.entities} == {"PhysicsWallah", "College Vidya"}
+    e = extract("L Catterton leads Rs 330 Cr Series C round in supply chain startup Prozo")
+    assert e.direction == "FDI" and "Prozo" in {x["name"] for x in e.entities}
+    e = extract("Kwality Wall’s to acquire 63.7% stake in Go Zero at Rs 600 Cr valuation")
+    assert "Go Zero" in {x["name"] for x in e.entities}
+    e = extract("Truecaller to acquire AI voice assistant startup TaskGenie, creator of hiRobin")
+    assert "TaskGenie" in {x["name"] for x in e.entities}
+
+
+def test_undisclosed_amount_ignores_numbers_in_body():
+    e = extract(
+        "IndiGo Ventures invests in Mukesh Bansal's NuPlay AI",
+        "IndiGo Ventures has invested an undisclosed amount in enterprise AI startup NuPlay AI.",
+        "The company was earlier valued at Rs 600 crore.",
+        ["The company was earlier valued at Rs 600 crore."],
+    )
+    assert e.amount_text == "" and e.amount_usd_m is None
+
+
+def test_cut_off_description_uses_first_paragraph():
+    summary = make_summary(
+        "The fresh capital will be used to strengthen its engineering teams and further develop its retr",
+        ["Lymph Labs has raised Rs 38 crore from upGrad. The money will fund its AI platform for doctors. More."],
+    )
+    assert summary == "Lymph Labs has raised Rs 38 crore from upGrad. The money will fund its AI platform for doctors."
+    assert make_summary("Sugar.fit raised $17 million in a round led by Bertelsmann India. News", []).endswith("India.")

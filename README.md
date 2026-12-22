@@ -23,7 +23,7 @@ Built in (each can be turned off):
 | VCCircle | https://www.vccircle.com/ |
 | Inc42 | https://inc42.com/feed/ |
 | Entrackr | https://entrackr.com/ |
-| PIB (Press Information Bureau) | https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3 |
+| PIB (Press Information Bureau) | https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3 |
 | RBI press releases | https://www.rbi.org.in/pressreleases_rss.xml |
 
 To add a site, paste a site's home page, a section page or an RSS feed URL. The scanner first looks for

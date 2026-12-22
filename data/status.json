@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-22T02:45:39+00:00",
+ "generated_at": "2026-12-22T02:58:22+00:00",
  "last_run": {
   "id": 1,
   "trigger": "sources changed",
-  "started_at": "2026-12-22T02:44:01+00:00",
-  "finished_at": "2026-12-22T02:45:39+00:00",
+  "started_at": "2026-12-22T02:58:15+00:00",
+  "finished_at": "2026-12-22T02:58:22+00:00",
   "status": "partial",
-  "new_deals": 22,
-  "articles_checked": 58,
+  "new_deals": 0,
+  "articles_checked": 0,
   "errors": [
    "PIB (Press Information Bureau): https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3: HTTP 403"
   ]
  },
- "new_deals": 22,
+ "new_deals": 0,
  "errors": [
   "PIB (Press Information Bureau): https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3: HTTP 403"
  ],
@@ -23,31 +23,31 @@
    "url": "https://www.vccircle.com/",
    "category": "news",
    "enabled": 1,
-   "last_scanned_at": "2026-12-22T02:45:34+00:00",
-   "last_status": "ok via page links: 72 items, 14 checked, 2 deals"
+   "last_scanned_at": "2026-12-22T02:58:20+00:00",
+   "last_status": "ok via page links: 72 items, 0 checked, 0 deals"
   },
   {
    "name": "Inc42",
    "url": "https://inc42.com/feed/",
    "category": "news",
    "enabled": 1,
-   "last_scanned_at": "2026-12-22T02:45:36+00:00",
-   "last_status": "ok via feed: 24 items, 6 checked, 4 deals"
+   "last_scanned_at": "2026-12-22T02:58:20+00:00",
+   "last_status": "ok via feed: 24 items, 0 checked, 0 deals"
   },
   {
    "name": "Entrackr",
    "url": "https://entrackr.com/",
    "category": "news",
    "enabled": 1,
-   "last_scanned_at": "2026-12-22T02:45:37+00:00",
-   "last_status": "ok via feed (https://entrackr.com/rss): 50 items, 36 checked, 16 deals"
+   "last_scanned_at": "2026-12-22T02:58:21+00:00",
+   "last_status": "ok via feed (https://entrackr.com/rss): 50 items, 0 checked, 0 deals"
   },
   {
    "name": "PIB (Press Information Bureau)",
    "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
    "category": "government",
    "enabled": 1,
-   "last_scanned_at": "2026-12-22T02:45:38+00:00",
+   "last_scanned_at": "2026-12-22T02:58:21+00:00",
    "last_status": "error: https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3: HTTP 403"
   },
   {
@@ -55,8 +55,8 @@
    "url": "https://www.rbi.org.in/pressreleases_rss.xml",
    "category": "government",
    "enabled": 1,
-   "last_scanned_at": "2026-12-22T02:45:39+00:00",
-   "last_status": "ok via feed: 10 items, 2 checked, 0 deals"
+   "last_scanned_at": "2026-12-22T02:58:22+00:00",
+   "last_status": "ok via feed: 10 items, 0 checked, 0 deals"
   }
  ],
  "schedule": "daily at 06:53 IST",
@@ -64,5 +64,184 @@
  "usd_inr_rate": 85.0,
  "repo_url": "https://github.com/jerrymatjacob999/https-github.com-riyarajan2016-FDI-ODI",
  "workflow_url": "https://github.com/jerrymatjacob999/https-github.com-riyarajan2016-FDI-ODI/actions/workflows/scan.yml",
- "edit_sources_url": "https://github.com/jerrymatjacob999/https-github.com-riyarajan2016-FDI-ODI/edit/main/sources.json"
+ "edit_sources_url": "https://github.com/jerrymatjacob999/https-github.com-riyarajan2016-FDI-ODI/edit/main/sources.json",
+ "edit_rm_mapping_url": "https://github.com/jerrymatjacob999/https-github.com-riyarajan2016-FDI-ODI/edit/main/rm_mapping.json",
+ "rm_mapping": {
+  "states": {
+   "Andhra Pradesh": [
+    "Dinesh"
+   ],
+   "Arunachal Pradesh": [
+    "Subhamay"
+   ],
+   "Assam": [
+    "Subhamay"
+   ],
+   "Bihar": [
+    "Subhamay"
+   ],
+   "Chhattisgarh": [
+    "Subhamay"
+   ],
+   "Goa": [],
+   "Gujarat": [
+    "Saupan"
+   ],
+   "Haryana": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "Himachal Pradesh": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "Jharkhand": [
+    "Subhamay"
+   ],
+   "Karnataka": [
+    "Kamal"
+   ],
+   "Kerala": [
+    "Arjun",
+    "Anugrah"
+   ],
+   "Madhya Pradesh": [
+    "Kuldeep"
+   ],
+   "Maharashtra": [
+    "Sumit",
+    "Raghwendra"
+   ],
+   "Manipur": [
+    "Subhamay"
+   ],
+   "Meghalaya": [
+    "Subhamay"
+   ],
+   "Mizoram": [
+    "Subhamay"
+   ],
+   "Nagaland": [
+    "Subhamay"
+   ],
+   "Odisha": [
+    "Subhamay"
+   ],
+   "Punjab": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "Rajasthan": [
+    "Kuldeep"
+   ],
+   "Sikkim": [
+    "Subhamay"
+   ],
+   "Tamil Nadu": [
+    "Gowtham",
+    "Divahar"
+   ],
+   "Telangana": [
+    "Dinesh"
+   ],
+   "Tripura": [
+    "Subhamay"
+   ],
+   "Uttar Pradesh": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "Uttarakhand": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "West Bengal": [
+    "Subhamay"
+   ],
+   "Andaman and Nicobar Islands": [],
+   "Chandigarh": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "Dadra and Nagar Haveli and Daman and Diu": [
+    "Saupan"
+   ],
+   "Delhi (NCT)": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "Jammu and Kashmir": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "Ladakh": [
+    "Kuldeep",
+    "Atul"
+   ],
+   "Lakshadweep": [
+    "Arjun",
+    "Anugrah"
+   ],
+   "Puducherry": [
+    "Gowtham",
+    "Divahar"
+   ]
+  },
+  "rms": [
+   "Anugrah",
+   "Arjun",
+   "Atul",
+   "Dinesh",
+   "Divahar",
+   "Gowtham",
+   "Kamal",
+   "Kuldeep",
+   "Raghwendra",
+   "Saupan",
+   "Subhamay",
+   "Sumit"
+  ],
+  "counts": {
+   "Kuldeep": {
+    "total": 6,
+    "FDI": 1,
+    "ODI": 0
+   },
+   "No location": {
+    "total": 9,
+    "FDI": 2,
+    "ODI": 0
+   },
+   "Atul": {
+    "total": 5,
+    "FDI": 1,
+    "ODI": 0
+   },
+   "Kamal": {
+    "total": 4,
+    "FDI": 1,
+    "ODI": 0
+   },
+   "Dinesh": {
+    "total": 1,
+    "FDI": 0,
+    "ODI": 0
+   },
+   "Gowtham": {
+    "total": 1,
+    "FDI": 0,
+    "ODI": 0
+   },
+   "Divahar": {
+    "total": 1,
+    "FDI": 0,
+    "ODI": 0
+   },
+   "Subhamay": {
+    "total": 1,
+    "FDI": 0,
+    "ODI": 0
+   }
+  }
+ }
 }

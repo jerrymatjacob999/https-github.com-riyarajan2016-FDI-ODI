@@ -1,6 +1,6 @@
 [
  {
-  "id": 7,
+  "id": 1,
   "url": "https://entrackr.com/snippets/healthcare-startup-zoomedo-raises-pre-seed-round-led-by-utkarsh-classes-founders-12934429",
   "title": "Healthcare startup Zoomedo raises pre-seed round led by Utkarsh Classes founders",
   "source_id": 8,
@@ -15,6 +15,8 @@
   "summary": "Jaipur-based healthcare startup Zoomedo has raised $350,000 in a pre-seed funding round led by Nirmal Gehlot and Tarun Gehlot, founders of education company Utkarsh Classes, along with other angel investors.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/21/zoomedo-2026-12-21-18-12-09.png",
   "extractor": "rules",
+  "state": "Rajasthan",
+  "city": "Jaipur",
   "entities": [
    {
     "name": "Zoomedo",
@@ -44,10 +46,16 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Kuldeep"
+  ],
+  "rm_labels": [
+   "Kuldeep"
+  ]
  },
  {
-  "id": 1,
+  "id": 2,
   "url": "https://www.vccircle.com/nabfidto-raise-300-mn-from-brics-backed-bank-as-foreign-funding-touches-new-high",
   "title": "NaBFID to raise $300 mn from BRICS-backed bank as foreign funding touches new high",
   "source_id": 6,
@@ -62,13 +70,19 @@
   "summary": "India's National Bank for Financing Infrastructure and Development (NaBFID) is set to raise $300 million from the BRICS-backed New Development Bank,...",
   "image_url": "https://assets.vccircle.com/uploads/2026/07/pexelskarolag2.jpg",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [],
   "indian_entities": [],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
  },
  {
-  "id": 2,
+  "id": 3,
   "url": "https://www.vccircle.com/bluegreenventures-marks-first-close-of-maiden-fund-invests-in-battery-startup",
   "title": "BlueGreen Ventures marks first close of maiden fund, invests in battery startup",
   "source_id": 6,
@@ -83,6 +97,8 @@
   "summary": "BlueGreen Ventures, the venture capital firm set up by former Orios Venture Partners managing partners Anup Jain and Rajeev Suri, has marked the...",
   "image_url": "https://assets.vccircle.com/uploads/2026/12/BatterySmartFounderswithBlueGreen.jpeg",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [
    {
     "name": "battery startup",
@@ -112,10 +128,14 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [],
+  "rm_labels": [
+   "No location"
   ]
  },
  {
-  "id": 3,
+  "id": 4,
   "url": "https://inc42.com/buzz/house-of-brands-kharesiya-raises-%e2%82%b920-cr-from-faad-nandan-capital/",
   "title": "House Of Brands Kharesiya Raises ₹20 Cr From FAAD, Nandan Capital",
   "source_id": 7,
@@ -130,6 +150,8 @@
   "summary": "The funding will support product and distribution expansion after years of financing growth through internal cash flows",
   "image_url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/press_release_image_1200x675_full_subject.jpg",
   "extractor": "rules",
+  "state": "Delhi (NCT)",
+  "city": "New Delhi",
   "entities": [
    {
     "name": "House Of Brands Kharesiya",
@@ -171,10 +193,18 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Kuldeep",
+   "Atul"
+  ],
+  "rm_labels": [
+   "Kuldeep",
+   "Atul"
+  ]
  },
  {
-  "id": 4,
+  "id": 5,
   "url": "https://inc42.com/buzz/yu-foods-raises-7-mn-from-capitar-ventures/",
   "title": "Yu Foods Raises $7 Mn From Capitar Ventures",
   "source_id": 7,
@@ -189,6 +219,8 @@
   "summary": "Yu Foods sells ready-to-eat meal bowls, including pasta, noodles and other convenience food products",
   "image_url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/04/Yu-foods-social-1.jpg",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [
    {
     "name": "Yu Foods",
@@ -219,10 +251,14 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [],
+  "rm_labels": [
+   "No location"
   ]
  },
  {
-  "id": 8,
+  "id": 6,
   "url": "https://entrackr.com/snippets/upgrad-invests-rs-38-cr-in-ai-healthcare-startup-lymph-labs-12932265",
   "title": "upGrad invests Rs 38 Cr in AI healthcare startup Lymph Labs",
   "source_id": 8,
@@ -237,6 +273,8 @@
   "summary": "upGrad has invested Rs 38 crore in Lymph Labs, a deeptech AI startup that is building a medical evidence platform for doctors in India. The investment marks upGrad’s first venture investment and its entry into the healthcare technology segment.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/21/lymph-2026-12-21-11-59-02.png",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [
    {
     "name": "Lymph Labs",
@@ -267,10 +305,14 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [],
+  "rm_labels": [
+   "No location"
   ]
  },
  {
-  "id": 9,
+  "id": 7,
   "url": "https://entrackr.com/snippets/indigo-ventures-invests-in-mukesh-bansal-nuplay-ai-12932267",
   "title": "IndiGo Ventures invests in Mukesh Bansal's NuPlay AI",
   "source_id": 8,
@@ -285,6 +327,8 @@
   "summary": "IndiGo Ventures, the corporate venture capital arm of IndiGo, has invested an undisclosed amount in enterprise AI startup NuPlay AI.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/21/nuplay-2026-12-21-11-40-45.png",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [
    {
     "name": "Mukesh Bansal's NuPlay AI",
@@ -315,10 +359,14 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [],
+  "rm_labels": [
+   "No location"
   ]
  },
  {
-  "id": 10,
+  "id": 8,
   "url": "https://entrackr.com/snippets/kharesiya-brands-raises-rs-20-cr-in-maiden-funding-round-12932119",
   "title": "Kharesiya Brands raises Rs 20 Cr in maiden funding round",
   "source_id": 8,
@@ -333,6 +381,8 @@
   "summary": "The company will use the fresh capital to fund its next phase of expansion, Kharesiya Brands said in a press release.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/21/kharesiya-2026-12-21-11-26-39.png",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [
    {
     "name": "Kharesiya Brands",
@@ -350,10 +400,14 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
  },
  {
-  "id": 5,
+  "id": 9,
   "url": "https://inc42.com/buzz/lymph-labs-raises-%e2%82%b938-cr-from-upgrad-to-build-ai-platform-for-doctors/",
   "title": "Lymph Labs Raises ₹38 Cr From upGrad To Build AI Platform For Doctors",
   "source_id": 7,
@@ -368,6 +422,8 @@
   "summary": "The startup will use the capital to expand its engineering and clinical teams, strengthen its computing infrastructure, and develop its proprietary retrieval systems and AI models",
   "image_url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/soc-14.png",
   "extractor": "rules",
+  "state": "Delhi (NCT)",
+  "city": "Delhi",
   "entities": [
    {
     "name": "Lymph Labs",
@@ -397,10 +453,18 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Kuldeep",
+   "Atul"
+  ],
+  "rm_labels": [
+   "Kuldeep",
+   "Atul"
+  ]
  },
  {
-  "id": 11,
+  "id": 10,
   "url": "https://entrackr.com/snippets/pet-care-brand-nootie-raises-rs-113-cr-led-by-kairon-capital-12931691",
   "title": "Pet care brand Nootie raises Rs 11.3 Cr led by Kairon Capital",
   "source_id": 8,
@@ -415,6 +479,8 @@
   "summary": "Nootie, the homegrown pet care brand from Pet Point India, which also operates the retail chain The Pet Point, has raised Rs 11.3 crore in a funding round led by Kairon Capital. The round also saw participation from Divisa Family Office, Innovist co-founders Rohit Chawla and Sifat Khurana, Anant Daga (former CEO of…",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/21/nootie-2026-12-21-09-04-27.png",
   "extractor": "rules",
+  "state": "Delhi (NCT)",
+  "city": null,
   "entities": [
    {
     "name": "Nootie",
@@ -445,10 +511,18 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [
+   "Kuldeep",
+   "Atul"
+  ],
+  "rm_labels": [
+   "Kuldeep",
+   "Atul"
   ]
  },
  {
-  "id": 6,
+  "id": 11,
   "url": "https://inc42.com/buzz/physicswallah-to-buy-stakes-in-college-vidya-teamlease-edtech-for-%e2%82%b9134-cr/",
   "title": "[Update] PhysicsWallah Picks Up 30% Stake In College Vidya For ₹60 Cr",
   "source_id": 7,
@@ -463,6 +537,8 @@
   "summary": "PhysicsWallah will acquire up to 70% of College Vidya and 100% of TeamLease EdTech in phased deals worth ₹134 Cr upfront",
   "image_url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/11/PhysicsWallah-IPO-social-2-1.jpg",
   "extractor": "rules",
+  "state": "Uttar Pradesh",
+  "city": "Noida",
   "entities": [
    {
     "name": "PhysicsWallah",
@@ -493,6 +569,14 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [
+   "Kuldeep",
+   "Atul"
+  ],
+  "rm_labels": [
+   "Kuldeep",
+   "Atul"
   ]
  },
  {
@@ -511,6 +595,8 @@
   "summary": "AI-powered wealthtech platform WealthQ has raised Rs 22 crore ($2.4 million) in its maiden funding round, led by Chiratae Ventures, with participation from Zeropearl VC.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/18/wealthq-2026-12-18-14-29-57.png",
   "extractor": "rules",
+  "state": "Karnataka",
+  "city": "Bengaluru",
   "entities": [
    {
     "name": "WealthQ",
@@ -540,7 +626,13 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Kamal"
+  ],
+  "rm_labels": [
+   "Kamal"
+  ]
  },
  {
   "id": 13,
@@ -558,6 +650,8 @@
   "summary": "Truecaller has entered into an agreement to acquire 100% of the shares in TaskGenie, an India-based AI startup that develops the AI-powered call assistant application hiRobin. The proposed acquisition will expand Truecaller’s capabilities in agentic voice AI and enable its platform to handle routine communications…",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/18/truecaller-hirobin-2026-12-18-14-00-33.png",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [
    {
     "name": "Truecaller",
@@ -588,6 +682,10 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [],
+  "rm_labels": [
+   "No location"
   ]
  },
  {
@@ -606,6 +704,8 @@
   "summary": "The company will use the fresh capital to support its expansion and strengthen its integrated fulfilment solutions amid rising demand from consumer brands and retailers.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/18/prozo-2026-12-18-10-57-49.png",
   "extractor": "rules",
+  "state": "Haryana",
+  "city": "Gurugram",
   "entities": [
    {
     "name": "Prozo",
@@ -636,7 +736,15 @@
     "country": "United States"
    }
   ],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Kuldeep",
+   "Atul"
+  ],
+  "rm_labels": [
+   "Kuldeep",
+   "Atul"
+  ]
  },
  {
   "id": 15,
@@ -654,6 +762,8 @@
   "summary": "Bengaluru-based metabolic healthcare startup Sugar.fit has raised $17 million in its Series B funding round led by Bertelsmann India Investments (BII).",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/18/sugarfit-2026-12-18-10-15-01.png",
   "extractor": "rules",
+  "state": "Karnataka",
+  "city": "Bengaluru",
   "entities": [
    {
     "name": "Sugar.fit",
@@ -684,7 +794,13 @@
     "country": "Germany"
    }
   ],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Kamal"
+  ],
+  "rm_labels": [
+   "Kamal"
+  ]
  },
  {
   "id": 16,
@@ -702,6 +818,8 @@
   "summary": "The company will use the fresh capital to develop new parametric insurance products, strengthen its climate-risk intelligence capabilities and expand its business through partnerships with insurers, lenders, state governments, employers and CSR organisations.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/17/plutos-2026-12-17-16-48-46.png",
   "extractor": "rules",
+  "state": "Telangana",
+  "city": "Hyderabad",
   "entities": [
    {
     "name": "Plutas.ai",
@@ -731,7 +849,13 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Dinesh"
+  ],
+  "rm_labels": [
+   "Dinesh"
+  ]
  },
  {
   "id": 17,
@@ -749,6 +873,8 @@
   "summary": "Semiconductor processor design startup InCore Semiconductors has raised funding in its Series A round, with ENRISSION INDIA CAPITAL joining the round as a new investor. Existing investor Peak XV Partners also participated.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/17/incore-2026-12-17-11-00-37.png",
   "extractor": "rules",
+  "state": "Tamil Nadu",
+  "city": "Chennai",
   "entities": [
    {
     "name": "InCore Semiconductors",
@@ -790,7 +916,15 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Gowtham",
+   "Divahar"
+  ],
+  "rm_labels": [
+   "Gowtham",
+   "Divahar"
+  ]
  },
  {
   "id": 18,
@@ -808,6 +942,8 @@
   "summary": "Ice cream maker Kwality Wall’s (India) Limited has entered into definitive agreements to acquire a 63.7% stake in SKKY Desserts, the parent company of wellness ice cream brand Go Zero, at a pre-money valuation of Rs 600 crore.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/17/kwality-2026-12-17-09-55-13.png",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [
    {
     "name": "Kwality Wall’s",
@@ -838,6 +974,10 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [],
+  "rm_labels": [
+   "No location"
   ]
  },
  {
@@ -856,6 +996,8 @@
   "summary": "Prior to this round, the Kolkata-based brand had raised $3.2 million in a pre-Series A round led by V3 Ventures, with participation from Atrium Angels, Dexter Ventures and others in April last year.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/16/jewelbox-2026-12-16-18-08-33.png",
   "extractor": "rules",
+  "state": "West Bengal",
+  "city": "Kolkata",
   "entities": [
    {
     "name": "Jewelbox",
@@ -886,6 +1028,12 @@
     "origin": "Unknown",
     "country": ""
    }
+  ],
+  "rms": [
+   "Subhamay"
+  ],
+  "rm_labels": [
+   "Subhamay"
   ]
  },
  {
@@ -904,6 +1052,8 @@
   "summary": "Bengaluru-based healthcare technology platform GenWorks Health has raised Rs 65 crore in a fresh equity funding round led by existing investors Somerset Indus Capital.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/16/genworks-2026-12-16-14-36-57.webp",
   "extractor": "rules",
+  "state": "Karnataka",
+  "city": "Bengaluru",
   "entities": [
    {
     "name": "GenWorks Health",
@@ -933,7 +1083,13 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Kamal"
+  ],
+  "rm_labels": [
+   "Kamal"
+  ]
  },
  {
   "id": 21,
@@ -951,6 +1107,8 @@
   "summary": "Spacetech startup SpaceRelays has raised Rs 8.58 crore in a pre-seed funding round led by Campus Fund. Dhruva Space and the co-founders of Skyroot Aerospace also participated in the round.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/16/spacerelays-2026-12-16-13-15-05.png",
   "extractor": "rules",
+  "state": null,
+  "city": null,
   "entities": [
    {
     "name": "SpaceRelays",
@@ -980,7 +1138,11 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
  },
  {
   "id": 22,
@@ -998,6 +1160,8 @@
   "summary": "Bengaluru-based power electronics design and manufacturing startup Dynolt has raised $5 million in a pre-Series A funding round led by existing investor Transition VC. The round comprises a mix of equity and debt, with Transition VC doubling down on its earlier investment in the company.",
   "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/16/dynolt-2026-12-16-11-38-20.png",
   "extractor": "rules",
+  "state": "Karnataka",
+  "city": "Bengaluru",
   "entities": [
    {
     "name": "Dynolt",
@@ -1027,6 +1191,12 @@
    }
   ],
   "foreign_entities": [],
-  "other_entities": []
+  "other_entities": [],
+  "rms": [
+   "Kamal"
+  ],
+  "rm_labels": [
+   "Kamal"
+  ]
  }
 ]

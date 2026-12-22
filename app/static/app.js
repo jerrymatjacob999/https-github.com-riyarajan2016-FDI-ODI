@@ -11,6 +11,8 @@ const state = {
   direction: "FDI,ODI,Unclear",
   q: "",
   source: "",
+  rm: "",
+  stateName: "",
   days: "30",
   lastFinishedRunId: null,
   running: false,
@@ -36,13 +38,19 @@ async function fetchJson(path, options = {}) {
 
 // ------------------------------------------------------------ data backends
 
-function filterDeals(deals, { direction, q, source, days }) {
+const NO_LOCATION = "No location";
+const UNASSIGNED = "Unassigned";
+
+function filterDeals(deals, { direction, q, source, days, rm, stateName }) {
   const directions = direction ? direction.split(",") : null;
   const needle = q ? q.toLowerCase() : "";
   const since = days ? Date.now() - Number(days) * 86400000 : null;
   return deals.filter((d) => {
     if (directions && !directions.includes(d.direction)) return false;
     if (source && d.source_name !== source) return false;
+    if (rm && !(d.rm_labels || []).some((n) => n.toLowerCase() === rm.toLowerCase())) return false;
+    if (stateName === NO_LOCATION && d.state) return false;
+    if (stateName && stateName !== NO_LOCATION && d.state !== stateName) return false;
     if (since && new Date(d.published_at || d.fetched_at).getTime() < since) return false;
     if (needle) {
       const text = [d.title, d.summary, ...(d.entities || []).map((e) => e.name)].join(" ").toLowerCase();
@@ -73,6 +81,7 @@ const serverBackend = {
   async stats() { return fetchJson(`/api/stats?${state.days ? `days=${state.days}` : ""}`); },
   async status() { return fetchJson("/api/status"); },
   async sources() { return fetchJson("/api/sources"); },
+  async rmMapping() { return fetchJson(`/api/rm-mapping?${state.days ? `days=${state.days}` : ""}`); },
   sourceKey: (s) => String(s.id),
   csvLink: () => ({ href: `/api/deals.csv?${serverQuery()}` }),
 };
@@ -82,6 +91,8 @@ function serverQuery() {
   if (state.direction) params.set("direction", state.direction);
   if (state.q) params.set("q", state.q);
   if (state.source) params.set("source_id", state.source);
+  if (state.rm) params.set("rm", state.rm);
+  if (state.stateName) params.set("state", state.stateName);
   if (state.days) params.set("days", state.days);
   return params.toString();
 }
@@ -106,6 +117,11 @@ const staticBackend = {
     return { running: false, last_finished_run: s.last_run, static: s };
   },
   async sources() { await this.load(); return this.cache.status.sources || []; },
+  async rmMapping() {
+    await this.load();
+    const mapping = this.cache.status.rm_mapping || { states: {}, rms: [] };
+    return { ...mapping, counts: countByRm(filterDeals(this.cache.deals, { days: state.days })) };
+  },
   sourceKey: (s) => s.name,
   csvLink() {
     const rows = filterDeals(this.cache.deals, state);
@@ -115,13 +131,27 @@ const staticBackend = {
 
 const backend = STATIC ? staticBackend : serverBackend;
 
+function countByRm(deals) {
+  const counts = {};
+  for (const d of deals) {
+    for (const label of d.rm_labels || [NO_LOCATION]) {
+      const c = counts[label] || (counts[label] = { total: 0, FDI: 0, ODI: 0 });
+      c.total += 1;
+      if (d.direction === "FDI" || d.direction === "ODI") c[d.direction] += 1;
+    }
+  }
+  return counts;
+}
+
 function toCsv(deals) {
   const names = (list) => list.map((e) => `${e.name} (${e.role}${e.country ? ", " + e.country : ""})`).join("; ");
   const header = ["Published", "Direction", "Deal type", "Title", "Indian entities", "Foreign entities",
-    "Other entities", "Amount (as reported)", "Amount USD mn", "Amount INR crore", "Summary", "Source", "URL"];
+    "Other entities", "Amount (as reported)", "Amount USD mn", "Amount INR crore", "State / UT", "City", "RM",
+    "Summary", "Source", "URL"];
   const rows = deals.map((d) => [d.published_at || d.fetched_at, d.direction, d.deal_type, d.title,
     names(d.indian_entities), names(d.foreign_entities), names(d.other_entities), d.amount_text,
-    d.amount_usd_m ?? "", d.amount_inr_cr ?? "", d.summary, d.source_name, d.url]);
+    d.amount_usd_m ?? "", d.amount_inr_cr ?? "", d.state || "", d.city || "", (d.rm_labels || []).join(", "),
+    d.summary, d.source_name, d.url]);
   const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
   return [header, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
 }
@@ -205,6 +235,18 @@ function renderDeal(deal) {
   title.textContent = deal.title;
   if (url) title.href = url;
   node.querySelector(".summary").textContent = deal.summary || "";
+
+  const loc = node.querySelector(".loc");
+  const rmTag = node.querySelector(".rm");
+  if (deal.state) {
+    loc.textContent = deal.city && deal.city !== deal.state ? `${deal.city}, ${deal.state}` : deal.state;
+    const rms = deal.rms || [];
+    rmTag.textContent = rms.length ? `RM: ${rms.join(", ")}` : "RM: Unassigned";
+    if (!rms.length) rmTag.classList.add("unassigned");
+  } else {
+    loc.textContent = "Location not found";
+    loc.classList.add("unknown");
+  }
 
   const groups = [
     [".party.india", deal.indian_entities || [], false],
@@ -307,6 +349,12 @@ async function pollStatus() {
     items.push(`Updates ${s.schedule}`);
     btn.dataset.href = s.workflow_url || "";
     $("#editSourcesLink").href = s.edit_sources_url || s.repo_url || "#";
+    if (s.edit_rm_mapping_url) {
+      $("#editRmLink").href = s.edit_rm_mapping_url;
+      $("#editRmLink").hidden = false;
+      $("#rmMappingHint").textContent = "The mapping is kept in the file rm_mapping.json in the GitHub repository. "
+        + "Edit it and click Commit changes; the dashboard updates a few minutes later.";
+    }
   } else {
     btn.classList.toggle("busy", status.running);
     btn.disabled = status.running;
@@ -321,7 +369,7 @@ async function pollStatus() {
   const finishedId = finished ? `${finished.id}-${finished.finished_at}` : null;
   if (finishedId !== state.lastFinishedRunId) {
     state.lastFinishedRunId = finishedId;
-    await Promise.all([refreshView(), loadSources()]);
+    await Promise.all([refreshView(), loadSources(), loadRmMapping()]);
   }
   setTimeout(pollStatus, STATIC ? 300000 : status.running ? 4000 : 60000);
 }
@@ -389,6 +437,65 @@ async function loadSources() {
   }));
 }
 
+// ------------------------------------------------------------ RMs
+
+function fillSelect(select, firstLabel, options) {
+  const current = select.value;
+  select.replaceChildren(el("option", { value: "", textContent: firstLabel }),
+    ...options.map(([value, label]) => el("option", { value, textContent: label })));
+  select.value = options.some(([value]) => value === current) ? current : "";
+}
+
+function showRmDeals(name) {
+  state.rm = name;
+  $("#rmFilter").value = name;
+  document.querySelector('.tab[data-tab="deals"]').click();
+  loadDeals();
+}
+
+async function loadRmMapping() {
+  const data = await backend.rmMapping();
+  const states = data.states || {};
+  const counts = data.counts || {};
+  const rms = data.rms || [];
+
+  fillSelect($("#rmFilter"), "All RMs",
+    [...rms.map((n) => [n, n]), [UNASSIGNED, "Unassigned states"], [NO_LOCATION, "No location found"]]);
+  fillSelect($("#stateFilter"), "All states",
+    [...Object.keys(states).sort().map((s) => [s, s]), [NO_LOCATION, "No location found"]]);
+
+  const card = (name, label, special) => {
+    const c = counts[name] || { total: 0, FDI: 0, ODI: 0 };
+    const node = el("button", { type: "button", className: `rm-card${special ? " special" : ""}` },
+      el("div", { className: "name", textContent: label }),
+      el("div", { className: "count", textContent: c.total }),
+      el("div", { className: "sub", textContent: `${c.FDI} FDI · ${c.ODI} ODI` }));
+    node.addEventListener("click", () => showRmDeals(name));
+    return node;
+  };
+  $("#rmCards").replaceChildren(...rms.map((n) => card(n, n, false)),
+    card(UNASSIGNED, "Unassigned states", true), card(NO_LOCATION, "No location found", true));
+
+  const stateCounts = {};
+  if (STATIC) {
+    for (const d of filterDeals(staticBackend.cache.deals, { days: state.days })) {
+      stateCounts[d.state || NO_LOCATION] = (stateCounts[d.state || NO_LOCATION] || 0) + 1;
+    }
+  }
+  $("#rmTableBody").replaceChildren(...Object.entries(states).map(([stateName, names]) => {
+    const rmCell = el("td", { textContent: names.length ? names.join(", ") : UNASSIGNED });
+    if (!names.length) rmCell.classList.add("unassigned");
+    const link = el("button", { type: "button", className: "btn", textContent: STATIC ? String(stateCounts[stateName] || 0) : "View" });
+    link.addEventListener("click", () => {
+      state.stateName = stateName;
+      $("#stateFilter").value = stateName;
+      document.querySelector('.tab[data-tab="deals"]').click();
+      loadDeals();
+    });
+    return el("tr", {}, el("td", { textContent: stateName }), rmCell, el("td", {}, link));
+  }));
+}
+
 async function addSource(event) {
   event.preventDefault();
   const msg = $("#sourceMsg");
@@ -442,7 +549,9 @@ function init() {
   });
   $("#search").addEventListener("input", debounce((e) => { state.q = e.target.value.trim(); loadDeals(); }, 300));
   $("#sourceFilter").addEventListener("change", (e) => { state.source = e.target.value; loadDeals(); });
-  $("#daysFilter").addEventListener("change", (e) => { state.days = e.target.value; refreshView(); });
+  $("#daysFilter").addEventListener("change", (e) => { state.days = e.target.value; refreshView(); loadRmMapping(); });
+  $("#rmFilter").addEventListener("change", (e) => { state.rm = e.target.value; loadDeals(); });
+  $("#stateFilter").addEventListener("change", (e) => { state.stateName = e.target.value; loadDeals(); });
   $("#refreshBtn").addEventListener("click", () => triggerRefresh());
   $("#addSource").addEventListener("submit", addSource);
 

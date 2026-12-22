@@ -148,3 +148,20 @@ main { padding: 24px 32px 48px; max-width: 1280px; margin: 0 auto; }
   .amount { text-align: left; }
   .status { text-align: left; }
 }
+
+.toolbar select { max-width: 200px; }
+.geo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.geo .loc::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--accent); vertical-align: 1px; }
+.geo .loc.unknown::before { background: var(--line); }
+.geo .rm { padding: 1px 8px; border-radius: 999px; background: var(--fdi-bg); color: var(--fdi); font-weight: 600; }
+.geo .rm.unassigned { background: #fdecea; color: #c0392b; }
+.geo .rm:empty { display: none; }
+.rm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.rm-card { text-align: left; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 10px 12px; cursor: pointer; font: inherit; color: var(--text); }
+.rm-card:hover { border-color: var(--accent); }
+.rm-card .name { font-weight: 700; }
+.rm-card .count { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.rm-card .sub { color: var(--muted); font-size: 12px; }
+.rm-card.special .name { color: var(--muted); }
+td.unassigned { color: #c0392b; font-style: italic; }
+@media (prefers-color-scheme: dark) { .geo .rm.unassigned, td.unassigned { color: #ff8a80; } .geo .rm.unassigned { background: #3a1f1f; } }

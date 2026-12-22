@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:                  # editing sources.json (or the app) starts a scan
       - sources.json
+      - rm_mapping.json
       - app/**
       - requirements.txt
       - .github/workflows/scan.yml

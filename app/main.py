@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import db, scheduler
+from . import db, rm, scheduler
 from .config import settings
 from .pipeline import is_running, run_scan_in_background
 from .sources import InvalidSourceURL, default_name_for, validate_url
@@ -52,21 +52,26 @@ def list_deals(
     q: Optional[str] = None,
     source_id: Optional[int] = None,
     days: Optional[int] = None,
+    rm_name: Optional[str] = Query(None, alias="rm", description="RM name, 'Unassigned' or 'No location'"),
+    state: Optional[str] = Query(None, description="State / UT name or 'No location'"),
     limit: int = Query(200, le=1000),
 ):
-    return db.query_deals(direction=direction, search=q, source_id=source_id, days=days, limit=limit)
+    return db.query_deals(direction=direction, search=q, source_id=source_id, days=days, limit=limit,
+                          rm_name=rm_name, state=state)
 
 
 @app.get("/api/deals.csv")
 def export_deals(direction: Optional[str] = None, q: Optional[str] = None,
-                 source_id: Optional[int] = None, days: Optional[int] = None):
-    deals = db.query_deals(direction=direction, search=q, source_id=source_id, days=days, limit=5000)
+                 source_id: Optional[int] = None, days: Optional[int] = None,
+                 rm_name: Optional[str] = Query(None, alias="rm"), state: Optional[str] = None):
+    deals = db.query_deals(direction=direction, search=q, source_id=source_id, days=days, limit=5000,
+                           rm_name=rm_name, state=state)
     buffer = io.StringIO()
     writer = csv.writer(buffer)
     writer.writerow([
         "Published", "Direction", "Deal type", "Title", "Indian entities", "Foreign entities",
         "Other entities", "Amount (as reported)", "Amount USD mn", "Amount INR crore",
-        "Summary", "Source", "URL",
+        "State / UT", "City", "RM", "Summary", "Source", "URL",
     ])
 
     def names(entities):
@@ -78,7 +83,8 @@ def export_deals(direction: Optional[str] = None, q: Optional[str] = None,
         writer.writerow([
             d["published_at"] or d["fetched_at"], d["direction"], d["deal_type"], d["title"],
             names(d["indian_entities"]), names(d["foreign_entities"]), names(d["other_entities"]),
-            d["amount_text"], d["amount_usd_m"], d["amount_inr_cr"], d["summary"], d["source_name"], d["url"],
+            d["amount_text"], d["amount_usd_m"], d["amount_inr_cr"], d["state"] or "", d["city"] or "",
+            ", ".join(d["rm_labels"]), d["summary"], d["source_name"], d["url"],
         ])
     buffer.seek(0)
     return StreamingResponse(
@@ -86,6 +92,20 @@ def export_deals(direction: Optional[str] = None, q: Optional[str] = None,
         media_type="text/csv",
         headers={"Content-Disposition": "attachment; filename=fdi-odi-deals.csv"},
     )
+
+
+@app.get("/api/rm-mapping")
+def rm_mapping(days: Optional[int] = None):
+    """State -> RM table, the list of RMs, and how many deals each RM has."""
+    deals = db.query_deals(days=days, limit=100000)
+    counts: dict[str, dict[str, int]] = {}
+    for d in deals:
+        for label in d["rm_labels"]:
+            c = counts.setdefault(label, {"total": 0, "FDI": 0, "ODI": 0})
+            c["total"] += 1
+            if d["direction"] in ("FDI", "ODI"):
+                c[d["direction"]] += 1
+    return {"states": rm.load_mapping(), "rms": rm.all_rms(), "counts": counts}
 
 
 @app.get("/api/stats")

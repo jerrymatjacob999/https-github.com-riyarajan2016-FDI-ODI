@@ -70,6 +70,8 @@ def _process_item(client: httpx.Client, source: dict, item: FeedItem) -> dict | 
         "amount_inr_cr": result.amount_inr_cr,
         "summary": result.summary,
         "image_url": article.image_url,
+        "state": result.state,
+        "city": result.city,
         "extractor": result.extractor,
     }
 

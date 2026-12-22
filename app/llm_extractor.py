@@ -15,6 +15,7 @@ import anthropic
 
 from .config import settings
 from .extractor import Extraction, parse_amount
+from .geo import STATES, geotag, resolve
 
 log = logging.getLogger(__name__)
 
@@ -31,6 +32,8 @@ Set is_investment_news to false for anything that is not about a specific invest
 For entities, list every company, fund, government body or person that invests, receives money, acquires, is acquired or partners. Give origin "India" or "Foreign" when the text or well-known facts make it clear, otherwise "Unknown", and the country name when known.
 
 amount_text is the headline deal amount exactly as written in the article (for example "$25 million", "Rs 200 crore", "₹1,500 Cr"), or "" if no amount is disclosed.
+
+location_state is the Indian state or union territory where the Indian side of the deal is: for FDI, the Indian company's headquarters or the project's location in India; for ODI, the Indian investor's headquarters. Use "Unknown" if the article does not say. location_city is the Indian city if stated, otherwise "".
 
 summary is at most two short sentences (under 60 words) saying who is investing how much in whom and why. Use only facts from the article."""
 
@@ -65,8 +68,11 @@ DEAL_SCHEMA = {
         },
         "amount_text": {"type": "string"},
         "summary": {"type": "string"},
+        "location_state": {"type": "string", "enum": STATES + ["Unknown"]},
+        "location_city": {"type": "string"},
     },
-    "required": ["is_investment_news", "direction", "deal_type", "entities", "amount_text", "summary"],
+    "required": ["is_investment_news", "direction", "deal_type", "entities", "amount_text", "summary",
+                 "location_state", "location_city"],
     "additionalProperties": False,
 }
 
@@ -126,6 +132,12 @@ def extract_with_claude(title: str, description: str, text: str, source_name: st
         raise LLMExtractionError("Response was not valid JSON") from exc
 
     amount = parse_amount(data.get("amount_text") or "")
+    state = data.get("location_state")
+    city = (data.get("location_city") or "").strip() or None
+    if state not in STATES:
+        state, city = geotag(title, description, text)
+    elif city and resolve(city)[0] not in (None, state):
+        city = None  # city from a different state: keep the state only
     return Extraction(
         relevant=bool(data["is_investment_news"]),
         direction=data["direction"],
@@ -136,4 +148,6 @@ def extract_with_claude(title: str, description: str, text: str, source_name: st
         amount_inr_cr=amount.inr_cr if amount else None,
         summary=data.get("summary") or "",
         extractor=f"claude:{settings.claude_model}",
+        state=state,
+        city=city,
     )

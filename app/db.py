@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
+from . import rm
 from .config import settings
 
 SCHEMA = """
@@ -41,7 +42,9 @@ CREATE TABLE IF NOT EXISTS deals (
     summary TEXT,
     image_url TEXT,
     snapshot_path TEXT,
-    extractor TEXT NOT NULL
+    extractor TEXT NOT NULL,
+    state TEXT,
+    city TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_deals_published ON deals(published_at);
@@ -91,6 +94,11 @@ def init_db() -> None:
 
     with connect() as conn:
         conn.executescript(SCHEMA)
+        # Databases created before geo-tagging lack these columns.
+        existing = {r["name"] for r in conn.execute("PRAGMA table_info(deals)")}
+        for column in ("state", "city"):
+            if column not in existing:
+                conn.execute(f"ALTER TABLE deals ADD COLUMN {column} TEXT")
         for src in DEFAULT_SOURCES:
             conn.execute(
                 "INSERT OR IGNORE INTO sources (name, url, category, enabled, is_default, created_at)"
@@ -164,7 +172,7 @@ def insert_deal(deal: dict[str, Any]) -> int | None:
     columns = [
         "url", "title", "source_id", "source_name", "published_at", "fetched_at",
         "direction", "deal_type", "entities", "amount_text", "amount_usd_m",
-        "amount_inr_cr", "summary", "image_url", "snapshot_path", "extractor",
+        "amount_inr_cr", "summary", "image_url", "snapshot_path", "extractor", "state", "city",
     ]
     row = dict(deal)
     row.setdefault("fetched_at", now_iso())
@@ -190,6 +198,8 @@ def _deal_row(row: sqlite3.Row) -> dict[str, Any]:
     deal["indian_entities"] = [e for e in entities if e.get("origin") == "India"]
     deal["foreign_entities"] = [e for e in entities if e.get("origin") == "Foreign"]
     deal["other_entities"] = [e for e in entities if e.get("origin") not in ("India", "Foreign")]
+    deal["rms"] = rm.rms_for(deal.get("state"))
+    deal["rm_labels"] = rm.rm_labels(deal.get("state"))
     return deal
 
 
@@ -199,6 +209,8 @@ def query_deals(
     source_id: int | None = None,
     days: int | None = None,
     limit: int = 200,
+    rm_name: str | None = None,
+    state: str | None = None,
 ) -> list[dict[str, Any]]:
     clauses: list[str] = []
     params: list[Any] = []
@@ -212,17 +224,22 @@ def query_deals(
     if source_id:
         clauses.append("source_id = ?")
         params.append(source_id)
+    if state == rm.NO_LOCATION:
+        clauses.append("state IS NULL")
+    elif state:
+        clauses.append("state = ?")
+        params.append(state)
     if days:
         clauses.append("COALESCE(published_at, fetched_at) >= datetime('now', ?)")
         params.append(f"-{int(days)} days")
     where = f"WHERE {' AND '.join(clauses)}" if clauses else ""
-    query = (
-        f"SELECT * FROM deals {where} "
-        "ORDER BY COALESCE(published_at, fetched_at) DESC, id DESC LIMIT ?"
-    )
-    params.append(limit)
+    query = f"SELECT * FROM deals {where} ORDER BY COALESCE(published_at, fetched_at) DESC, id DESC"
     with connect() as conn:
-        return [_deal_row(r) for r in conn.execute(query, params)]
+        deals = [_deal_row(r) for r in conn.execute(query, params)]
+    if rm_name:  # RMs come from rm_mapping.json, so this filter runs after the query
+        wanted = rm_name.lower()
+        deals = [d for d in deals if wanted in (n.lower() for n in d["rm_labels"])]
+    return deals[:limit]
 
 
 def deal_stats(days: int | None = None) -> dict[str, Any]:

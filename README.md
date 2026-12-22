@@ -30,7 +30,30 @@ To add a site, paste a site's home page, a section page or an RSS feed URL. The 
 the site's RSS/Atom feed (`<link rel="alternate">` or common paths such as `/feed/`); if there is none,
 it reads the headline links on the page. Only public `http(s)` addresses are accepted.
 
-## Run it
+## Host it on GitHub (free)
+
+The dashboard can run entirely on GitHub, with no server of your own:
+
+- **GitHub Actions** runs the scan every day at 06:53 IST (`.github/workflows/scan.yml`) and saves the results in `data/`.
+- **GitHub Pages** publishes the dashboard at `https://<your-user>.github.io/<repo>/`.
+
+One-time setup:
+
+1. In the repository, open **Settings → Pages**. Under **Build and deployment → Source**, choose **GitHub Actions**.
+2. Open the **Actions** tab. If GitHub asks, click **I understand my workflows, go ahead and enable them**.
+3. Click **Scan news and publish dashboard → Run workflow**. After a few minutes the dashboard is live; the link is shown on the run's page and under **Settings → Pages**.
+
+Using it:
+
+- **Refresh now:** the dashboard's **Refresh on GitHub** button opens the workflow; click **Run workflow** (you need to be signed in to GitHub with write access).
+- **Add a website:** edit [`sources.json`](sources.json) on GitHub (the dashboard's *Sources* tab has a button for it), add a block with a `name` and `url`, and commit. Saving the file starts a scan.
+- **Claude extraction (optional):** under **Settings → Secrets and variables → Actions**, add the secret `ANTHROPIC_API_KEY` and the variable `EXTRACTOR` = `claude`.
+
+Notes: the dashboard is public, like the repository. GitHub may start scheduled runs some minutes late, and can pause
+scheduled workflows in a public repository that has had no activity for 60 days; if the daily updates stop, re-enable the
+workflow from the Actions tab. Results older than 365 days are dropped (`KEEP_DAYS`).
+
+## Run it on your own computer
 
 Needs Python 3.10+.
 
@@ -105,7 +128,11 @@ app/
   snapshot.py       optional page screenshots
   db.py             SQLite storage (data/tracker.db)
   sources.py        built-in sources and URL validation
-  static/           the dashboard (HTML, CSS, JS)
+  github_build.py   scan + build the static site for GitHub Pages
+  static/           the dashboard (HTML, CSS, JS); works with the server or as a static site
+sources.json        sources scanned by the GitHub Action
+data/               saved results of the GitHub Action (deals, seen articles, status)
+.github/workflows/  scan.yml (daily scan + Pages deploy), tests.yml
 tests/              tests that run offline against fixture pages
 ```
 

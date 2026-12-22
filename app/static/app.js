@@ -1,9 +1,16 @@
 "use strict";
 
+// The page runs in one of two modes:
+//  - "server": served by the FastAPI app, talks to /api/...
+//  - "static": published on GitHub Pages; reads data/deals.json and data/status.json,
+//    written by the daily GitHub Action. Refresh and source changes happen on GitHub.
+const MODE = (document.querySelector('meta[name="app-mode"]') || {}).content || "server";
+const STATIC = MODE === "static";
+
 const state = {
   direction: "FDI,ODI,Unclear",
   q: "",
-  sourceId: "",
+  source: "",
   days: "30",
   lastFinishedRunId: null,
   running: false,
@@ -17,7 +24,7 @@ const el = (tag, props = {}, ...children) => {
   return node;
 };
 
-async function api(path, options = {}) {
+async function fetchJson(path, options = {}) {
   const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options });
   if (!res.ok) {
     let detail = res.statusText;
@@ -25,6 +32,98 @@ async function api(path, options = {}) {
     throw new Error(detail);
   }
   return res.status === 204 ? null : res.json();
+}
+
+// ------------------------------------------------------------ data backends
+
+function filterDeals(deals, { direction, q, source, days }) {
+  const directions = direction ? direction.split(",") : null;
+  const needle = q ? q.toLowerCase() : "";
+  const since = days ? Date.now() - Number(days) * 86400000 : null;
+  return deals.filter((d) => {
+    if (directions && !directions.includes(d.direction)) return false;
+    if (source && d.source_name !== source) return false;
+    if (since && new Date(d.published_at || d.fetched_at).getTime() < since) return false;
+    if (needle) {
+      const text = [d.title, d.summary, ...(d.entities || []).map((e) => e.name)].join(" ").toLowerCase();
+      if (!text.includes(needle)) return false;
+    }
+    return true;
+  });
+}
+
+function computeStats(deals) {
+  const byDirection = {};
+  for (const d of deals) {
+    const entry = byDirection[d.direction] || (byDirection[d.direction] = { count: 0, usd_m: 0 });
+    entry.count += 1;
+    entry.usd_m += d.amount_usd_m || 0;
+  }
+  const values = Object.values(byDirection);
+  return {
+    total: deals.length,
+    total_usd_m: values.reduce((sum, v) => sum + v.usd_m, 0),
+    by_direction: byDirection,
+  };
+}
+
+const serverBackend = {
+  readOnly: false,
+  async deals() { return fetchJson(`/api/deals?${serverQuery()}`); },
+  async stats() { return fetchJson(`/api/stats?${state.days ? `days=${state.days}` : ""}`); },
+  async status() { return fetchJson("/api/status"); },
+  async sources() { return fetchJson("/api/sources"); },
+  sourceKey: (s) => String(s.id),
+  csvLink: () => ({ href: `/api/deals.csv?${serverQuery()}` }),
+};
+
+function serverQuery() {
+  const params = new URLSearchParams();
+  if (state.direction) params.set("direction", state.direction);
+  if (state.q) params.set("q", state.q);
+  if (state.source) params.set("source_id", state.source);
+  if (state.days) params.set("days", state.days);
+  return params.toString();
+}
+
+const staticBackend = {
+  readOnly: true,
+  cache: { deals: [], status: null, loadedAt: 0 },
+  async load(force = false) {
+    if (!force && this.cache.status && Date.now() - this.cache.loadedAt < 60000) return;
+    const bust = `?t=${Date.now()}`;
+    const [deals, status] = await Promise.all([
+      fetchJson(`data/deals.json${bust}`),
+      fetchJson(`data/status.json${bust}`),
+    ]);
+    this.cache = { deals, status, loadedAt: Date.now() };
+  },
+  async deals() { await this.load(); return filterDeals(this.cache.deals, state); },
+  async stats() { await this.load(); return computeStats(filterDeals(this.cache.deals, { days: state.days })); },
+  async status() {
+    await this.load(true);
+    const s = this.cache.status;
+    return { running: false, last_finished_run: s.last_run, static: s };
+  },
+  async sources() { await this.load(); return this.cache.status.sources || []; },
+  sourceKey: (s) => s.name,
+  csvLink() {
+    const rows = filterDeals(this.cache.deals, state);
+    return { href: URL.createObjectURL(new Blob([toCsv(rows)], { type: "text/csv" })), download: "fdi-odi-deals.csv" };
+  },
+};
+
+const backend = STATIC ? staticBackend : serverBackend;
+
+function toCsv(deals) {
+  const names = (list) => list.map((e) => `${e.name} (${e.role}${e.country ? ", " + e.country : ""})`).join("; ");
+  const header = ["Published", "Direction", "Deal type", "Title", "Indian entities", "Foreign entities",
+    "Other entities", "Amount (as reported)", "Amount USD mn", "Amount INR crore", "Summary", "Source", "URL"];
+  const rows = deals.map((d) => [d.published_at || d.fetched_at, d.direction, d.deal_type, d.title,
+    names(d.indian_entities), names(d.foreign_entities), names(d.other_entities), d.amount_text,
+    d.amount_usd_m ?? "", d.amount_inr_cr ?? "", d.summary, d.source_name, d.url]);
+  const cell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  return [header, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
 }
 
 // ------------------------------------------------------------ formatting
@@ -64,16 +163,6 @@ function safeUrl(url) {
 
 // ------------------------------------------------------------ deals
 
-function queryString(extra = {}) {
-  const params = new URLSearchParams();
-  if (state.direction) params.set("direction", state.direction);
-  if (state.q) params.set("q", state.q);
-  if (state.sourceId) params.set("source_id", state.sourceId);
-  if (state.days) params.set("days", state.days);
-  for (const [k, v] of Object.entries(extra)) params.set(k, v);
-  return params.toString();
-}
-
 function chip(entity, showCountry) {
   const role = entity.role && entity.role !== "other" ? entity.role : "";
   const extra = [role, showCountry && entity.country && entity.country !== "India" ? entity.country : ""]
@@ -89,7 +178,9 @@ function renderDeal(deal) {
 
   const thumb = node.querySelector(".thumb");
   const img = node.querySelector("img");
-  const imageSrc = deal.snapshot_path ? `/snapshots/${encodeURIComponent(deal.snapshot_path)}` : safeUrl(deal.image_url);
+  const imageSrc = !STATIC && deal.snapshot_path
+    ? `/snapshots/${encodeURIComponent(deal.snapshot_path)}`
+    : safeUrl(deal.image_url);
   if (url) thumb.href = url;
   if (imageSrc) {
     img.src = imageSrc;
@@ -116,9 +207,9 @@ function renderDeal(deal) {
   node.querySelector(".summary").textContent = deal.summary || "";
 
   const groups = [
-    [".party.india", deal.indian_entities, false],
-    [".party.foreign", deal.foreign_entities, true],
-    [".party.other", deal.other_entities, true],
+    [".party.india", deal.indian_entities || [], false],
+    [".party.foreign", deal.foreign_entities || [], true],
+    [".party.other", deal.other_entities || [], true],
   ];
   for (const [selector, list, showCountry] of groups) {
     const row = node.querySelector(selector);
@@ -140,20 +231,28 @@ function renderDeal(deal) {
 
 async function loadDeals() {
   const container = $("#deals");
-  const deals = await api(`/api/deals?${queryString()}`);
+  const deals = await backend.deals();
   container.replaceChildren();
+  updateExportLink();
   if (!deals.length) {
     container.append(el("div", { className: "empty-state" },
       state.running ? "Scanning sources… new deals will appear here." :
-        "No deals match these filters yet. Try “All”, a longer period, or press Refresh now."));
+        "No deals match these filters yet. Try “All”, a longer period, or refresh."));
     return;
   }
   container.append(...deals.map(renderDeal));
-  $("#exportBtn").href = `/api/deals.csv?${queryString()}`;
+}
+
+function updateExportLink() {
+  const link = $("#exportBtn");
+  const { href, download } = backend.csvLink();
+  if (link.href.startsWith("blob:")) URL.revokeObjectURL(link.href);
+  link.href = href;
+  if (download) link.download = download; else link.removeAttribute("download");
 }
 
 async function loadStats() {
-  const s = await api(`/api/stats?${state.days ? `days=${state.days}` : ""}`);
+  const s = await backend.stats();
   const by = s.by_direction;
   const tile = (label, value, sub) => el("div", { className: "stat" },
     el("div", { className: "label", textContent: label }),
@@ -176,43 +275,65 @@ async function refreshView() {
 
 // ------------------------------------------------------------ status & refresh
 
+// Each item is a string or [label, boldValue]; items are joined with " · ".
+function setStatus(items) {
+  const box = $("#status");
+  box.replaceChildren();
+  items.forEach((item, i) => {
+    if (i) box.append(" · ");
+    if (Array.isArray(item)) box.append(item[0], el("strong", { textContent: item[1] }));
+    else box.append(item);
+  });
+}
+
 async function pollStatus() {
   let status;
   try {
-    status = await api("/api/status");
+    status = await backend.status();
   } catch (err) {
-    $("#status").textContent = `Server unreachable: ${err.message}`;
-    return setTimeout(pollStatus, 15000);
+    setStatus([`Could not load data: ${err.message}`]);
+    return setTimeout(pollStatus, 30000);
   }
   state.running = status.running;
   const btn = $("#refreshBtn");
-  btn.classList.toggle("busy", status.running);
-  btn.disabled = status.running;
-  btn.querySelector(".label").textContent = status.running ? "Scanning…" : "Refresh now";
-
   const finished = status.last_finished_run;
-  const parts = [];
-  if (status.running) parts.push("<strong>Scanning sources now…</strong>");
-  if (finished) {
-    parts.push(`Last updated <strong>${fmtDate(finished.finished_at, true)}</strong> (${finished.new_deals} new)`);
-  } else if (!status.running) {
-    parts.push("Not scanned yet");
-  }
-  if (status.next_scheduled_run) parts.push(`Next auto-refresh ${fmtDate(status.next_scheduled_run, true)}`);
-  // Values are dates and numbers formatted above, not page content.
-  $("#status").innerHTML = parts.join(" · ");
+  const items = [];
 
-  const finishedId = finished ? finished.id : null;
+  if (STATIC) {
+    const s = status.static;
+    items.push(finished
+      ? ["Last updated ", `${fmtDate(finished.finished_at, true)} (${s.new_deals || 0} new)`]
+      : "Not scanned yet");
+    items.push(`Updates ${s.schedule}`);
+    btn.dataset.href = s.workflow_url || "";
+    $("#editSourcesLink").href = s.edit_sources_url || s.repo_url || "#";
+  } else {
+    btn.classList.toggle("busy", status.running);
+    btn.disabled = status.running;
+    btn.querySelector(".label").textContent = status.running ? "Scanning…" : "Refresh now";
+    if (status.running) items.push(["", "Scanning sources now…"]);
+    if (finished) items.push(["Last updated ", `${fmtDate(finished.finished_at, true)} (${finished.new_deals} new)`]);
+    else if (!status.running) items.push("Not scanned yet");
+    if (status.next_scheduled_run) items.push(`Next auto-refresh ${fmtDate(status.next_scheduled_run, true)}`);
+  }
+  setStatus(items);
+
+  const finishedId = finished ? `${finished.id}-${finished.finished_at}` : null;
   if (finishedId !== state.lastFinishedRunId) {
     state.lastFinishedRunId = finishedId;
     await Promise.all([refreshView(), loadSources()]);
   }
-  setTimeout(pollStatus, status.running ? 4000 : 60000);
+  setTimeout(pollStatus, STATIC ? 300000 : status.running ? 4000 : 60000);
 }
 
 async function triggerRefresh(sourceId) {
+  if (STATIC) {
+    const href = $("#refreshBtn").dataset.href;
+    if (href) window.open(href, "_blank", "noopener");
+    return;
+  }
   const body = sourceId ? JSON.stringify({ source_id: sourceId }) : "{}";
-  const res = await api("/api/refresh", { method: "POST", body });
+  const res = await fetchJson("/api/refresh", { method: "POST", body });
   if (!res.started) alert(res.message);
   state.running = true;
   $("#refreshBtn").classList.add("busy");
@@ -223,39 +344,48 @@ async function triggerRefresh(sourceId) {
 // ------------------------------------------------------------ sources
 
 async function loadSources() {
-  const sources = await api("/api/sources");
+  const sources = await backend.sources();
   const select = $("#sourceFilter");
   const current = select.value;
   select.replaceChildren(el("option", { value: "", textContent: "All sources" }),
-    ...sources.map((s) => el("option", { value: String(s.id), textContent: s.name })));
+    ...sources.map((s) => el("option", { value: backend.sourceKey(s), textContent: s.name })));
   select.value = current;
 
   const body = $("#sourcesBody");
   body.replaceChildren(...sources.map((s) => {
-    const toggle = el("input", { type: "checkbox", checked: !!s.enabled, title: "Include in scans" });
-    toggle.addEventListener("change", () =>
-      api(`/api/sources/${s.id}`, { method: "PATCH", body: JSON.stringify({ enabled: toggle.checked }) }));
+    let onCell;
+    const actions = el("td", { className: "actions" });
+    if (backend.readOnly) {
+      onCell = el("td", { textContent: s.enabled ? "On" : "Paused" });
+    } else {
+      const toggle = el("input", { type: "checkbox", checked: !!s.enabled, title: "Include in scans" });
+      toggle.addEventListener("change", () =>
+        fetchJson(`/api/sources/${s.id}`, { method: "PATCH", body: JSON.stringify({ enabled: toggle.checked }) }));
+      onCell = el("td", {}, toggle);
 
-    const scan = el("button", { className: "btn", type: "button", textContent: "Scan now" });
-    scan.addEventListener("click", () => triggerRefresh(s.id));
-    const remove = el("button", { className: "btn", type: "button", textContent: "Remove" });
-    remove.addEventListener("click", async () => {
-      if (!confirm(`Remove ${s.name}? Deals already found are kept.`)) return;
-      await api(`/api/sources/${s.id}`, { method: "DELETE" });
-      loadSources();
-    });
+      const scan = el("button", { className: "btn", type: "button", textContent: "Scan now" });
+      scan.addEventListener("click", () => triggerRefresh(s.id));
+      const remove = el("button", { className: "btn", type: "button", textContent: "Remove" });
+      remove.addEventListener("click", async () => {
+        if (!confirm(`Remove ${s.name}? Deals already found are kept.`)) return;
+        await fetchJson(`/api/sources/${s.id}`, { method: "DELETE" });
+        loadSources();
+      });
+      actions.append(scan, " ", remove);
+    }
 
     const result = el("td", { className: "result", textContent: s.last_status || "Not scanned yet" });
     if ((s.last_status || "").startsWith("error")) result.classList.add("error");
+    const type = STATIC ? s.category : (s.is_default ? `Built-in · ${s.category}` : "Added by you");
     return el("tr", {},
-      el("td", {}, toggle),
+      onCell,
       el("td", { className: "url" },
         el("div", { className: "src-name", textContent: s.name }),
         el("div", { className: "src-url", textContent: s.url })),
-      el("td", { textContent: s.is_default ? `Built-in · ${s.category}` : "Added by you" }),
+      el("td", { textContent: type }),
       el("td", { textContent: fmtDate(s.last_scanned_at, true) || "—" }),
       result,
-      el("td", { className: "actions" }, scan, " ", remove));
+      actions);
   }));
 }
 
@@ -265,7 +395,7 @@ async function addSource(event) {
   msg.className = "form-msg";
   msg.textContent = "Adding…";
   try {
-    const source = await api("/api/sources", {
+    const source = await fetchJson("/api/sources", {
       method: "POST",
       body: JSON.stringify({ url: $("#sourceUrl").value, name: $("#sourceName").value }),
     });
@@ -287,6 +417,14 @@ function debounce(fn, ms) {
 }
 
 function init() {
+  if (STATIC) {
+    $("#addSource").hidden = true;
+    $("#githubSources").hidden = false;
+    const btn = $("#refreshBtn");
+    btn.querySelector(".label").textContent = "Refresh on GitHub";
+    btn.title = "Opens the scan on GitHub: click “Run workflow” there. New deals appear here a few minutes later.";
+  }
+
   document.querySelectorAll(".tab").forEach((tab) => tab.addEventListener("click", () => {
     document.querySelectorAll(".tab").forEach((t) => {
       t.classList.toggle("active", t === tab);
@@ -303,7 +441,7 @@ function init() {
     loadDeals();
   });
   $("#search").addEventListener("input", debounce((e) => { state.q = e.target.value.trim(); loadDeals(); }, 300));
-  $("#sourceFilter").addEventListener("change", (e) => { state.sourceId = e.target.value; loadDeals(); });
+  $("#sourceFilter").addEventListener("change", (e) => { state.source = e.target.value; loadDeals(); });
   $("#daysFilter").addEventListener("change", (e) => { state.days = e.target.value; refreshView(); });
   $("#refreshBtn").addEventListener("click", () => triggerRefresh());
   $("#addSource").addEventListener("submit", addSource);

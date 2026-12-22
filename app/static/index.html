@@ -67,6 +67,15 @@
         <p id="sourceMsg" class="form-msg" role="status"></p>
       </form>
 
+      <div id="githubSources" class="add-source" hidden>
+        <h2>Add a website</h2>
+        <p class="hint">The sources are listed in the file <code>sources.json</code> in the GitHub repository.
+          Open it, copy one block, change the <code>name</code> and <code>url</code>, and click <strong>Commit changes</strong>.
+          A scan starts automatically, and new deals appear here a few minutes later.
+          A URL can be a news site's home page, a section page or an RSS feed.</p>
+        <a id="editSourcesLink" class="btn primary" target="_blank" rel="noopener noreferrer">Edit sources on GitHub</a>
+      </div>
+
       <table class="sources">
         <thead>
           <tr><th>On</th><th>Source</th><th>Type</th><th>Last scanned</th><th>Last result</th><th></th></tr>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>Test Startup News</title>
+  <link>https://news.test/</link>
+  <item>
+    <title>Fintech startup PayKaro raises $25 Mn in Series B led by Tiger Global</title>
+    <link>https://news.test/2026/12/paykaro-raises-25-mn/</link>
+    <pubDate>Mon, 21 Dec 2026 06:30:00 +0530</pubDate>
+    <description><![CDATA[<p>PayKaro will use the funds to expand.</p>]]></description>
+  </item>
+  <item>
+    <title>Tata Steel acquires UK-based Widget Corp for $120 million</title>
+    <link>https://news.test/2026/12/tata-steel-widget/</link>
+    <pubDate>Sun, 20 Dec 2026 10:00:00 +0530</pubDate>
+    <description>Overseas acquisition by the steel major.</description>
+  </item>
+  <item>
+    <title>Ten tips for better sleep this winter</title>
+    <link>https://news.test/2026/12/sleep-tips/</link>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0530</pubDate>
+    <description>Lifestyle story.</description>
+  </item>
+</channel>
+</rss>

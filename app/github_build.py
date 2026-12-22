@@ -71,6 +71,14 @@ def load_sources(sources_file: Path) -> tuple[list[dict], list[str]]:
     return valid, problems
 
 
+def sources_branch() -> str:
+    """Branch whose sources.json the dashboard links to."""
+    if os.getenv("GITHUB_BASE_REF"):  # pull request runs: GITHUB_REF_NAME is "<n>/merge"
+        return os.environ["GITHUB_BASE_REF"]
+    ref = os.getenv("GITHUB_REF_NAME", "")
+    return ref if ref and os.getenv("GITHUB_REF_TYPE", "branch") == "branch" else "main"
+
+
 def _cutoff(days: int) -> str:
     return (datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0).isoformat()
 
@@ -125,7 +133,7 @@ def build(data_dir: Path, site_dir: Path | None, sources_file: Path, scan: bool 
 
     repo = os.getenv("GITHUB_REPOSITORY", "")
     server = os.getenv("GITHUB_SERVER_URL", "https://github.com")
-    branch = os.getenv("GITHUB_REF_NAME", "main")
+    branch = sources_branch()
     status = {
         "generated_at": db.now_iso(),
         "last_run": db.last_run(finished_only=True),

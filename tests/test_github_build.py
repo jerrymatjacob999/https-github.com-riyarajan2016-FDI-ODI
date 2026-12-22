@@ -26,6 +26,8 @@ def test_build_scans_saves_and_keeps_results(tmp_path, monkeypatch):
     monkeypatch.setattr(pipeline, "make_client", lambda transport=None: fetcher.make_client(make_transport(ROUTES)))
     monkeypatch.setenv("GITHUB_REPOSITORY", "owner/repo")
     monkeypatch.setenv("GITHUB_EVENT_NAME", "schedule")
+    monkeypatch.setenv("GITHUB_REF_NAME", "main")
+    monkeypatch.delenv("GITHUB_BASE_REF", raising=False)
     sources = tmp_path / "sources.json"
     write_sources(sources, [{"name": "Test News", "url": "https://news.test/feed/", "category": "news"}])
     data, site = tmp_path / "data", tmp_path / "site"
@@ -51,3 +53,18 @@ def test_build_scans_saves_and_keeps_results(tmp_path, monkeypatch):
     status = github_build.build(data, site, sources)
     assert status["new_deals"] == 0 and status["last_run"]["articles_checked"] == 0
     assert len(json.loads((data / "deals.json").read_text())) == 2
+
+
+def test_sources_branch(monkeypatch):
+    monkeypatch.delenv("GITHUB_BASE_REF", raising=False)
+    monkeypatch.delenv("GITHUB_REF_TYPE", raising=False)
+    monkeypatch.delenv("GITHUB_REF_NAME", raising=False)
+    assert github_build.sources_branch() == "main"
+    monkeypatch.setenv("GITHUB_REF_NAME", "develop")
+    assert github_build.sources_branch() == "develop"
+    monkeypatch.setenv("GITHUB_REF_TYPE", "tag")
+    assert github_build.sources_branch() == "main"
+    # Pull request run on GitHub: GITHUB_REF_NAME is "2/merge".
+    monkeypatch.setenv("GITHUB_REF_NAME", "2/merge")
+    monkeypatch.setenv("GITHUB_BASE_REF", "main")
+    assert github_build.sources_branch() == "main"

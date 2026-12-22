@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>India FDI / ODI Deal Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%231f5fbf%22/%3E%3Cpath d=%22M8 22l6-6 4 4 7-9%22 stroke=%22white%22 stroke-width=%223%22 fill=%22none%22/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>India FDI / ODI Deal Tracker</h1>
+      <p class="tagline">Cross-border investment news scanned daily from Indian news and government sources</p>
+    </div>
+    <div class="refresh">
+      <div class="status" id="status">Loading…</div>
+      <button id="refreshBtn" class="btn primary" type="button">
+        <span class="spinner" aria-hidden="true"></span>
+        <span class="label">Refresh now</span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="deals" role="tab" aria-selected="true">Deals</button>
+    <button class="tab" data-tab="sources" role="tab" aria-selected="false">Sources</button>
+  </nav>
+
+  <main>
+    <section id="tab-deals" class="tab-panel">
+      <div class="stats" id="stats"></div>
+
+      <div class="toolbar">
+        <div class="segmented" id="directionFilter" role="group" aria-label="Deal direction">
+          <button data-dir="FDI,ODI" class="active">FDI + ODI</button>
+          <button data-dir="FDI">FDI (inbound)</button>
+          <button data-dir="ODI">ODI (outbound)</button>
+          <button data-dir="Unclear">Unclear</button>
+          <button data-dir="Domestic">Domestic</button>
+          <button data-dir="">All</button>
+        </div>
+        <input id="search" type="search" placeholder="Search company, investor, keyword…" aria-label="Search">
+        <select id="sourceFilter" aria-label="Source"><option value="">All sources</option></select>
+        <select id="daysFilter" aria-label="Period">
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+          <option value="90">Last 90 days</option>
+          <option value="">All time</option>
+        </select>
+        <a id="exportBtn" class="btn" href="/api/deals.csv">Export CSV</a>
+      </div>
+
+      <div id="deals" class="deals" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-sources" class="tab-panel" hidden>
+      <form id="addSource" class="add-source">
+        <h2>Add a website</h2>
+        <p class="hint">Paste a news site, a section page or an RSS feed. The scanner finds the site's feed automatically, or reads the article links on the page.</p>
+        <div class="row">
+          <input id="sourceUrl" type="text" placeholder="https://example.com/news" required aria-label="Website URL">
+          <input id="sourceName" type="text" placeholder="Name (optional)" aria-label="Source name">
+          <button class="btn primary" type="submit">Add &amp; scan</button>
+        </div>
+        <p id="sourceMsg" class="form-msg" role="status"></p>
+      </form>
+
+      <table class="sources">
+        <thead>
+          <tr><th>On</th><th>Source</th><th>Type</th><th>Last scanned</th><th>Last result</th><th></th></tr>
+        </thead>
+        <tbody id="sourcesBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <template id="dealTpl">
+    <article class="deal">
+      <a class="thumb" target="_blank" rel="noopener noreferrer"><img alt="" loading="lazy"></a>
+      <div class="body">
+        <div class="meta">
+          <span class="badge"></span>
+          <span class="type"></span>
+          <span class="source"></span>
+          <time></time>
+        </div>
+        <h3><a class="title" target="_blank" rel="noopener noreferrer"></a></h3>
+        <p class="summary"></p>
+        <div class="parties">
+          <div class="party india"><span class="party-label">From India</span><span class="chips"></span></div>
+          <div class="party foreign"><span class="party-label">From abroad</span><span class="chips"></span></div>
+          <div class="party other"><span class="party-label">Origin unknown</span><span class="chips"></span></div>
+        </div>
+      </div>
+      <div class="amount">
+        <div class="usd"></div>
+        <div class="inr"></div>
+        <div class="reported"></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

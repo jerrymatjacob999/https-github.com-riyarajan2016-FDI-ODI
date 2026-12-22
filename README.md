@@ -1,1 +1,123 @@
-# https-github.com-riyarajan2016-FDI-ODI
+# India FDI / ODI Deal Tracker
+
+A self-hosted dashboard that scans Indian business and government news every day for
+**FDI** (foreign money coming into India) and **ODI** (Indian money going abroad) deals.
+
+For every deal it shows:
+
+- **Entities from India** and **entities from abroad** (investor, investee, acquirer, target, partner, with country)
+- **Amount involved**: as reported, plus converted to USD and INR crore
+- A **two-line summary** of the news
+- A **snapshot**: the article's preview image, or optionally a screenshot of the page
+- FDI / ODI / Domestic / Unclear label, deal type, source and date, with a link to the original article
+
+The dashboard **refreshes automatically every day** at a set time (07:00 IST by default) and has a
+**Refresh now** button. You can **add any website URL** as a source from the *Sources* tab.
+
+## Sources
+
+Built in (each can be turned off):
+
+| Source | URL |
+|---|---|
+| VCCircle | https://www.vccircle.com/ |
+| Inc42 | https://inc42.com/feed/ |
+| Entrackr | https://entrackr.com/ |
+| PIB (Press Information Bureau) | https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3 |
+| RBI press releases | https://www.rbi.org.in/pressreleases_rss.xml |
+
+To add a site, paste a site's home page, a section page or an RSS feed URL. The scanner first looks for
+the site's RSS/Atom feed (`<link rel="alternate">` or common paths such as `/feed/`); if there is none,
+it reads the headline links on the page. Only public `http(s)` addresses are accepted.
+
+## Run it
+
+Needs Python 3.10+.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env             # optional, adjust settings
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Open http://localhost:8000. On first start, the app scans all sources straight away. After that it
+scans every day at `DAILY_REFRESH_TIME`. If the server was off at that time, it scans when it next starts.
+Keep the server running (e.g. as a service, in Docker or on a small cloud VM) for the daily refresh to happen.
+
+## How extraction works
+
+Two extractors are available (`EXTRACTOR` in `.env`):
+
+- **`rules`** (default): works offline with no API key. It reads headline patterns
+  ("X raises $25 Mn led by Y", "X acquires UK-based Y", "Y invests in X"), "-based" descriptors,
+  nationality words and a list of well-known Indian and foreign investors to work out who is
+  Indian and who is foreign. It is fast and free, but misses unusual headlines and investors it doesn't know.
+- **`claude`**: sends each candidate article to the Claude API, which returns structured JSON
+  (entities with origin and country, direction, deal type, amount, two-line summary). This is much more
+  accurate on free-form articles and government press releases. Set it up with:
+
+  ```bash
+  ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+  ```
+
+  The default model is `claude-opus-5-6` at `low` effort (`CLAUDE_MODEL`, `CLAUDE_EFFORT`).
+  Requests use server-side fallbacks, so a declined request is retried on a fallback model.
+  If a Claude call fails, that article falls back to the rule-based extractor.
+  Only articles that pass a keyword pre-check (funding, investment, acquisition, stake, FDI, ODI …)
+  are sent, and each article is only processed once.
+
+Amounts are converted with the fixed rates in `.env` (`USD_INR_RATE`, `EUR_INR_RATE`, `GBP_INR_RATE`).
+
+## Snapshots
+
+`SNAPSHOT_MODE=image` (default) shows the article's own preview image (`og:image`).
+`SNAPSHOT_MODE=screenshot` also saves a screenshot of the top of each new article page. This needs Playwright:
+
+```bash
+pip install playwright
+playwright install chromium
+```
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/deals?direction=FDI,ODI&q=&source_id=&days=30` | List deals |
+| GET | `/api/deals.csv?…` | Same, as CSV |
+| GET | `/api/stats?days=30` | Counts and disclosed value by direction |
+| POST | `/api/refresh` `{ "source_id": optional }` | Start a scan now |
+| GET | `/api/status` | Running state, last scan, next scheduled scan |
+| GET / POST | `/api/sources` `{ "url", "name" }` | List or add sources |
+| PATCH / DELETE | `/api/sources/{id}` | Turn a source on or off, rename, or remove it |
+
+## Project layout
+
+```
+app/
+  main.py           FastAPI app and API routes
+  pipeline.py       one scan: list items -> pre-filter -> fetch article -> extract -> store
+  fetcher.py        RSS/Atom parsing, feed discovery, page-link fallback, article parsing
+  extractor.py      rule-based extraction (amounts, entities, origin, FDI/ODI)
+  llm_extractor.py  optional Claude extraction with a JSON schema
+  scheduler.py      daily refresh and startup catch-up
+  snapshot.py       optional page screenshots
+  db.py             SQLite storage (data/tracker.db)
+  sources.py        built-in sources and URL validation
+  static/           the dashboard (HTML, CSS, JS)
+tests/              tests that run offline against fixture pages
+```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+## Notes and limits
+
+- Some VCCircle articles are behind a paywall; the headline and feed text are still used.
+- Sites change their layout and feeds. The *Sources* tab shows each source's last result, so you can spot a source that stopped working.
+- Respect each website's terms of use and robots rules. The scanner makes one request per article, once a day.

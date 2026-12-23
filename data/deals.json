@@ -1,5 +1,520 @@
 [
  {
+  "id": 23,
+  "url": "https://www.vccircle.com/haircarebrand-traya-raises-series-c-funding-from-verlinvest",
+  "title": "Haircare brand Traya raises Series C funding from Verlinvest",
+  "source_id": 6,
+  "source_name": "VCCircle",
+  "published_at": "2026-12-22T15:40:03+00:00",
+  "fetched_at": "2026-12-23T03:48:34+00:00",
+  "direction": "Unclear",
+  "deal_type": "funding",
+  "amount_text": "Rs 500 crore",
+  "amount_usd_m": 58.824,
+  "amount_inr_cr": 500.0,
+  "summary": "Direct-to-consumer haircare brand Traya has raised Rs 500 crore ($53.9 million) from private equity firm Verlinvest in its Series C funding round.",
+  "image_url": "https://assets.vccircle.com/uploads/2024/04/Traya.jpg",
+  "extractor": "rules",
+  "state": "Maharashtra",
+  "city": "Pune",
+  "entities": [
+   {
+    "name": "Traya",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Verlinvest",
+    "role": "investor",
+    "origin": "Unknown",
+    "country": ""
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Traya",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [
+   {
+    "name": "Verlinvest",
+    "role": "investor",
+    "origin": "Unknown",
+    "country": ""
+   }
+  ],
+  "rms": [
+   "Sumit",
+   "Raghwendra"
+  ],
+  "rm_labels": [
+   "Sumit",
+   "Raghwendra"
+  ]
+ },
+ {
+  "id": 24,
+  "url": "https://www.vccircle.com/lightrockleads-series-b-funding-in-solar-lender-metafin",
+  "title": "Lightrock leads Series B funding in solar lender Metafin",
+  "source_id": 6,
+  "source_name": "VCCircle",
+  "published_at": "2026-12-22T13:35:37+00:00",
+  "fetched_at": "2026-12-23T03:48:34+00:00",
+  "direction": "FDI",
+  "deal_type": "funding",
+  "amount_text": "Rs 150 crore",
+  "amount_usd_m": 17.647,
+  "amount_inr_cr": 150.0,
+  "summary": "Metafin, which provides loans to small businesses and households in rural India to help them switch from diesel to off-grid solar power, has raised Rs...",
+  "image_url": "https://assets.vccircle.com/uploads/2021/09/solarpixabay.jpg",
+  "extractor": "rules",
+  "state": null,
+  "city": null,
+  "entities": [
+   {
+    "name": "Metafin",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Lightrock",
+    "role": "investor",
+    "origin": "Foreign",
+    "country": "Liechtenstein"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Metafin",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [
+   {
+    "name": "Lightrock",
+    "role": "investor",
+    "origin": "Foreign",
+    "country": "Liechtenstein"
+   }
+  ],
+  "other_entities": [],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
+ },
+ {
+  "id": 25,
+  "url": "https://www.vccircle.com/pagarbookbacker-triton-investment-advisors-closes-second-fund",
+  "title": "PagarBook backer Triton Investment closes second fund",
+  "source_id": 6,
+  "source_name": "VCCircle",
+  "published_at": "2026-12-22T12:06:04+00:00",
+  "fetched_at": "2026-12-23T03:48:34+00:00",
+  "direction": "Unclear",
+  "deal_type": "funding",
+  "amount_text": "Rs 275 crore",
+  "amount_usd_m": 32.353,
+  "amount_inr_cr": 275.0,
+  "summary": "Triton Investment Advisors, a venture capital firm that backs business-to-business (B2B) technology startups, has closed its second fund at Rs 275 crore...",
+  "image_url": "https://assets.vccircle.com/uploads/2026/12/Pradyumna-Dalmia-Managing-Partner-and-Fund-Manager-Triton-Investment-Advisors-LLP.jpg",
+  "extractor": "rules",
+  "state": "Maharashtra",
+  "city": "Mumbai",
+  "entities": [
+   {
+    "name": "PagarBook backer Triton Investment",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "PagarBook backer Triton Investment",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [],
+  "rms": [
+   "Sumit",
+   "Raghwendra"
+  ],
+  "rm_labels": [
+   "Sumit",
+   "Raghwendra"
+  ]
+ },
+ {
+  "id": 26,
+  "url": "https://inc42.com/buzz/metafin-nets-%e2%82%b9150-cr-from-lightrock-to-expand-rural-solar-financing/",
+  "title": "Metafin Nets ₹150 Cr From Lightrock To Expand Rural Solar Financing",
+  "source_id": 7,
+  "source_name": "Inc42",
+  "published_at": "2026-12-22T11:27:01+00:00",
+  "fetched_at": "2026-12-23T03:48:38+00:00",
+  "direction": "FDI",
+  "deal_type": "funding",
+  "amount_text": "₹150 Cr",
+  "amount_usd_m": 17.647,
+  "amount_inr_cr": 150.0,
+  "summary": "Cleantech-focused non-banking finance company (NBFC) Metafin has raised ₹150 Cr ($16.2 Mn) in its Series B funding round led by Lightrock",
+  "image_url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/metafin-funding-featured-760x570-1.png",
+  "extractor": "rules",
+  "state": null,
+  "city": null,
+  "entities": [
+   {
+    "name": "Metafin",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Lightrock",
+    "role": "investor",
+    "origin": "Foreign",
+    "country": "Liechtenstein"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Metafin",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [
+   {
+    "name": "Lightrock",
+    "role": "investor",
+    "origin": "Foreign",
+    "country": "Liechtenstein"
+   }
+  ],
+  "other_entities": [],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
+ },
+ {
+  "id": 29,
+  "url": "https://entrackr.com/snippets/metafin-raises-rs-150-cr-in-series-b-round-led-by-lightrock-12936447",
+  "title": "Metafin raises Rs 150 Cr in Series B round led by Lightrock",
+  "source_id": 8,
+  "source_name": "Entrackr",
+  "published_at": "2026-12-22T09:08:18+00:00",
+  "fetched_at": "2026-12-23T03:48:38+00:00",
+  "direction": "FDI",
+  "deal_type": "funding",
+  "amount_text": "Rs 150 Cr",
+  "amount_usd_m": 17.647,
+  "amount_inr_cr": 150.0,
+  "summary": "Rural-focused cleantech financing startup Metafin has raised Rs 150 crore in a Series B funding round led by London-headquartered investment platform Lightrock, with participation from existing investors.",
+  "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/22/metafin-2026-12-22-14-37-47.png",
+  "extractor": "rules",
+  "state": null,
+  "city": null,
+  "entities": [
+   {
+    "name": "Metafin",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Lightrock",
+    "role": "investor",
+    "origin": "Foreign",
+    "country": "Liechtenstein"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Metafin",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [
+   {
+    "name": "Lightrock",
+    "role": "investor",
+    "origin": "Foreign",
+    "country": "Liechtenstein"
+   }
+  ],
+  "other_entities": [],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
+ },
+ {
+  "id": 27,
+  "url": "https://inc42.com/buzz/a91-partners-invests-%e2%82%b9250-cr-in-bergner-india/",
+  "title": "A91 Partners Invests ₹250 Cr In Bergner India",
+  "source_id": 7,
+  "source_name": "Inc42",
+  "published_at": "2026-12-22T08:58:54+00:00",
+  "fetched_at": "2026-12-23T03:48:38+00:00",
+  "direction": "Unclear",
+  "deal_type": "investment",
+  "amount_text": "₹250 Cr",
+  "amount_usd_m": 29.412,
+  "amount_inr_cr": 250.0,
+  "summary": "A91 Partners has invested ₹250 Cr in Bergner India, which sells premium cookware and kitchenware products",
+  "image_url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/Winter_Sale_Updated_Content_Desktop.png",
+  "extractor": "rules",
+  "state": null,
+  "city": null,
+  "entities": [
+   {
+    "name": "Bergner India",
+    "role": "investee",
+    "origin": "Unknown",
+    "country": ""
+   },
+   {
+    "name": "A91 Partners",
+    "role": "investor",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "A91 Partners",
+    "role": "investor",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [
+   {
+    "name": "Bergner India",
+    "role": "investee",
+    "origin": "Unknown",
+    "country": ""
+   }
+  ],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
+ },
+ {
+  "id": 30,
+  "url": "https://entrackr.com/snippets/triton-investment-advisors-closes-second-fund-at-rs-275-cr-12936320",
+  "title": "Triton Investment Advisors closes second fund at Rs 275 Cr",
+  "source_id": 8,
+  "source_name": "Entrackr",
+  "published_at": "2026-12-22T08:26:56+00:00",
+  "fetched_at": "2026-12-23T03:48:38+00:00",
+  "direction": "Unclear",
+  "deal_type": "funding",
+  "amount_text": "Rs 275 Cr",
+  "amount_usd_m": 32.353,
+  "amount_inr_cr": 275.0,
+  "summary": "Triton Investment Advisors LLP, a venture capital firm focused on B2B technology businesses, has closed its second fund, Triton Fund II, at Rs 275 crore, exceeding its target of Rs 240 crore.",
+  "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/22/triton-2026-12-22-13-11-52.png",
+  "extractor": "rules",
+  "state": null,
+  "city": null,
+  "entities": [
+   {
+    "name": "Triton Investment Advisors",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Triton Investment Advisors",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
+ },
+ {
+  "id": 28,
+  "url": "https://inc42.com/buzz/triton-investment-advisors-closes-second-fund-at-%e2%82%b9275-cr/",
+  "title": "Triton Investment Advisors Closes Second Fund At ₹275 Cr",
+  "source_id": 7,
+  "source_name": "Inc42",
+  "published_at": "2026-12-22T07:50:55+00:00",
+  "fetched_at": "2026-12-23T03:48:38+00:00",
+  "direction": "Unclear",
+  "deal_type": "funding",
+  "amount_text": "₹275 Cr",
+  "amount_usd_m": 32.353,
+  "amount_inr_cr": 275.0,
+  "summary": "Venture capital (VC) firm Triton Investment Advisors has closed its second fund at ₹275 Cr, exceeding its target corpus of ₹240 Cr",
+  "image_url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/Triton-Pradyumna-Dalmia-SM.png",
+  "extractor": "rules",
+  "state": "Maharashtra",
+  "city": "Mumbai",
+  "entities": [
+   {
+    "name": "Triton Investment Advisors",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Triton Investment Advisors",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [],
+  "rms": [
+   "Sumit",
+   "Raghwendra"
+  ],
+  "rm_labels": [
+   "Sumit",
+   "Raghwendra"
+  ]
+ },
+ {
+  "id": 31,
+  "url": "https://entrackr.com/news/a91-partners-invests-rs-250-cr-in-bergner-india-12936167",
+  "title": "A91 Partners invests Rs 250 Cr in Bergner India",
+  "source_id": 8,
+  "source_name": "Entrackr",
+  "published_at": "2026-12-22T07:40:19+00:00",
+  "fetched_at": "2026-12-23T03:48:38+00:00",
+  "direction": "Unclear",
+  "deal_type": "investment",
+  "amount_text": "Rs 250 Cr",
+  "amount_usd_m": 29.412,
+  "amount_inr_cr": 250.0,
+  "summary": "The investment will support the company's expansion plans, manufacturing capabilities, brand portfolio and distribution network, Bergner India said in a statement.",
+  "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/22/bergner-2026-12-22-13-09-02.png",
+  "extractor": "rules",
+  "state": "Telangana",
+  "city": "Hyderabad",
+  "entities": [
+   {
+    "name": "Bergner India",
+    "role": "investee",
+    "origin": "Unknown",
+    "country": ""
+   },
+   {
+    "name": "A91 Partners",
+    "role": "investor",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "A91 Partners",
+    "role": "investor",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [
+   {
+    "name": "Bergner India",
+    "role": "investee",
+    "origin": "Unknown",
+    "country": ""
+   }
+  ],
+  "rms": [
+   "Dinesh"
+  ],
+  "rm_labels": [
+   "Dinesh"
+  ]
+ },
+ {
+  "id": 32,
+  "url": "https://entrackr.com/news/traya-raises-54-mn-from-verlinvest-in-series-c-round-12936072",
+  "title": "Traya raises $54 Mn from Verlinvest in Series C round",
+  "source_id": 8,
+  "source_name": "Entrackr",
+  "published_at": "2026-12-22T07:23:01+00:00",
+  "fetched_at": "2026-12-23T03:48:38+00:00",
+  "direction": "Unclear",
+  "deal_type": "funding",
+  "amount_text": "$54 Mn",
+  "amount_usd_m": 54.0,
+  "amount_inr_cr": 459.0,
+  "summary": "Hair health startup Traya has raised $54 million (around Rs 500 crore) in its Series C funding round from consumer investment firm Verlinvest.",
+  "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/22/traya-2026-12-22-12-35-07.png",
+  "extractor": "rules",
+  "state": null,
+  "city": null,
+  "entities": [
+   {
+    "name": "Traya",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Verlinvest",
+    "role": "investor",
+    "origin": "Unknown",
+    "country": ""
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Traya",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [
+   {
+    "name": "Verlinvest",
+    "role": "investor",
+    "origin": "Unknown",
+    "country": ""
+   }
+  ],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
+ },
+ {
   "id": 1,
   "url": "https://entrackr.com/snippets/healthcare-startup-zoomedo-raises-pre-seed-round-led-by-utkarsh-classes-founders-12934429",
   "title": "Healthcare startup Zoomedo raises pre-seed round led by Utkarsh Classes founders",

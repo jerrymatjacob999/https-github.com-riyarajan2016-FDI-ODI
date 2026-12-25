@@ -1,6 +1,148 @@
 [
  {
-  "id": 35,
+  "id": 40,
+  "url": "https://www.vccircle.com/tatacapital-growth-fund-leads-series-c-funding-in-d2c-brand-zouk",
+  "title": "Tata Capital Growth Fund leads Series C funding in D2C brand Zouk",
+  "source_id": 6,
+  "source_name": "VCCircle",
+  "published_at": "2026-12-24T19:15:51+00:00",
+  "fetched_at": "2026-12-25T07:44:33+00:00",
+  "direction": "Domestic",
+  "deal_type": "funding",
+  "amount_text": "Rs 135 crore",
+  "amount_usd_m": 15.882,
+  "amount_inr_cr": 135.0,
+  "summary": "Direct-to-consumer accessories brand Zouk has raised Rs 135 crore ($14 million) in a Series C funding round led by Tata Capital Growth Fund, a private...",
+  "image_url": "https://assets.vccircle.com/uploads/2023/03/ZoukCoFounderDishaandPradeep.jpg",
+  "extractor": "rules",
+  "state": "Maharashtra",
+  "city": "Mumbai",
+  "entities": [
+   {
+    "name": "Zouk",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Tata Capital Growth Fund",
+    "role": "investor",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Zouk",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Tata Capital Growth Fund",
+    "role": "investor",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [],
+  "rms": [
+   "Sumit",
+   "Raghwendra"
+  ],
+  "rm_labels": [
+   "Sumit",
+   "Raghwendra"
+  ]
+ },
+ {
+  "id": 41,
+  "url": "https://www.vccircle.com/financeministersitharaman-presents-bill-to-hike-fdi-limit-in-state-run-banks-to-49",
+  "title": "Finance minister Sitharaman presents bill to hike FDI limit in state-run banks to 49%",
+  "source_id": 6,
+  "source_name": "VCCircle",
+  "published_at": "2026-12-24T17:08:47+00:00",
+  "fetched_at": "2026-12-25T07:44:33+00:00",
+  "direction": "FDI",
+  "deal_type": "policy / approval",
+  "amount_text": "",
+  "amount_usd_m": null,
+  "amount_inr_cr": null,
+  "summary": "Finance Minister Nirmala Sitharaman on Thursday presented a bill in parliament to increase the foreign direct investment (FDI) limit in all public...",
+  "image_url": "https://assets.vccircle.com/uploads/2026/12/R-TZLYNXMPEMBNIARTROPTPINDIAFINTECH.jpg",
+  "extractor": "rules",
+  "state": null,
+  "city": null,
+  "entities": [],
+  "indian_entities": [],
+  "foreign_entities": [],
+  "other_entities": [],
+  "rms": [],
+  "rm_labels": [
+   "No location"
+  ]
+ },
+ {
+  "id": 42,
+  "url": "https://inc42.com/buzz/zouk-raises-%e2%82%b9135-cr-to-expand-offline-presence/",
+  "title": "Zouk Raises ₹135 Cr To Expand Offline Presence",
+  "source_id": 7,
+  "source_name": "Inc42",
+  "published_at": "2026-12-24T13:51:27+00:00",
+  "fetched_at": "2026-12-25T07:44:35+00:00",
+  "direction": "Unclear",
+  "deal_type": "funding",
+  "amount_text": "₹135 Cr",
+  "amount_usd_m": 15.882,
+  "amount_inr_cr": 135.0,
+  "summary": "Vegan bags and lifestyle brand Zouk has raised ₹135 Cr ($14.5 Mn) in a Series C funding round led by Tata Capital Growth Fund III (TCGF III)",
+  "image_url": "https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/zouk-funding-social-.png",
+  "extractor": "rules",
+  "state": "Maharashtra",
+  "city": "Mumbai",
+  "entities": [
+   {
+    "name": "Zouk",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Sauce",
+    "role": "investor",
+    "origin": "Unknown",
+    "country": ""
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Zouk",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [],
+  "other_entities": [
+   {
+    "name": "Sauce",
+    "role": "investor",
+    "origin": "Unknown",
+    "country": ""
+   }
+  ],
+  "rms": [
+   "Sumit",
+   "Raghwendra"
+  ],
+  "rm_labels": [
+   "Sumit",
+   "Raghwendra"
+  ]
+ },
+ {
+  "id": 1,
   "url": "https://www.vccircle.com/abudhabi-s-irh-global-trading-to-invest-1-25-bn-in-essar-s-energy-unit",
   "title": "Abu Dhabi’s IRH Global Trading to invest $1.25 bn in Essar’s energy unit",
   "source_id": 6,
@@ -54,7 +196,65 @@
   ]
  },
  {
-  "id": 37,
+  "id": 43,
+  "url": "https://entrackr.com/snippets/unilever-ventures-leads-rs-15-cr-seed-round-in-mainr%C5%8Dse-12943774",
+  "title": "Unilever Ventures leads Rs 15 Cr seed round in Mainrōse",
+  "source_id": 8,
+  "source_name": "Entrackr",
+  "published_at": "2026-12-24T08:28:38+00:00",
+  "fetched_at": "2026-12-25T07:44:35+00:00",
+  "direction": "FDI",
+  "deal_type": "funding",
+  "amount_text": "Rs 15 Cr",
+  "amount_usd_m": 1.765,
+  "amount_inr_cr": 15.0,
+  "summary": "Fragrance-first body care brand Mainrōse has raised Rs 15 crore in a seed funding round led by Unilever Ventures.",
+  "image_url": "https://img-cdn.publive.online/fit-in/1200x675/entrackr/media/media_files/2026/12/24/mainrose-2026-12-24-13-57-17.png",
+  "extractor": "rules",
+  "state": "Haryana",
+  "city": "Gurugram",
+  "entities": [
+   {
+    "name": "Mainrōse",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   },
+   {
+    "name": "Unilever Ventures",
+    "role": "investor",
+    "origin": "Foreign",
+    "country": "United Kingdom"
+   }
+  ],
+  "indian_entities": [
+   {
+    "name": "Mainrōse",
+    "role": "investee",
+    "origin": "India",
+    "country": "India"
+   }
+  ],
+  "foreign_entities": [
+   {
+    "name": "Unilever Ventures",
+    "role": "investor",
+    "origin": "Foreign",
+    "country": "United Kingdom"
+   }
+  ],
+  "other_entities": [],
+  "rms": [
+   "Kuldeep",
+   "Atul"
+  ],
+  "rm_labels": [
+   "Kuldeep",
+   "Atul"
+  ]
+ },
+ {
+  "id": 2,
   "url": "https://entrackr.com/snippets/five-lasercut-raises-rs-20-cr-led-by-negen-capital-12943070",
   "title": "Five Lasercut raises Rs 20 Cr led by Negen Capital",
   "source_id": 8,
@@ -108,7 +308,7 @@
   ]
  },
  {
-  "id": 34,
+  "id": 3,
   "url": "https://www.vccircle.com/sofinaleads-fresh-funding-in-ice-cream-brand-hocco",
   "title": "Sofina leads fresh funding in ice cream brand Hocco",
   "source_id": 6,
@@ -164,7 +364,7 @@
   ]
  },
  {
-  "id": 36,
+  "id": 4,
   "url": "https://inc42.com/buzz/bounce-raises-27-mn-led-by-sofina-eicher-motors-joins-as-strategic-investor/",
   "title": "Bounce Raises $27 Mn Led By Sofina, Eicher Motors Joins As Strategic Investor",
   "source_id": 7,
@@ -233,7 +433,7 @@
   ]
  },
  {
-  "id": 38,
+  "id": 5,
   "url": "https://entrackr.com/news/bounce-raises-27-mn-led-by-sofina-eicher-motors-joins-the-round-12940405",
   "title": "Bounce raises $27 Mn led by Sofina, Eicher Motors joins the round",
   "source_id": 8,
@@ -302,7 +502,7 @@
   ]
  },
  {
-  "id": 39,
+  "id": 6,
   "url": "https://entrackr.com/exclusive/exclusive-zouk-raises-rs-75-cr-from-tata-capital-at-rs-805-cr-valuation-12939353",
   "title": "Exclusive: Zouk raises Rs 75 Cr from Tata Capital at Rs 805 Cr valuation",
   "source_id": 8,
@@ -355,7 +555,7 @@
   ]
  },
  {
-  "id": 1,
+  "id": 7,
   "url": "https://entrackr.com/news/ice-cream-brand-hocco-raises-rs-460-cr-from-sofina-12938683",
   "title": "Ice cream brand Hocco raises Rs 460 Cr from Sofina",
   "source_id": 8,
@@ -409,7 +609,7 @@
   ]
  },
  {
-  "id": 2,
+  "id": 8,
   "url": "https://www.vccircle.com/haircarebrand-traya-raises-series-c-funding-from-verlinvest",
   "title": "Haircare brand Traya raises Series C funding from Verlinvest",
   "source_id": 6,
@@ -467,7 +667,7 @@
   ]
  },
  {
-  "id": 3,
+  "id": 9,
   "url": "https://www.vccircle.com/lightrockleads-series-b-funding-in-solar-lender-metafin",
   "title": "Lightrock leads Series B funding in solar lender Metafin",
   "source_id": 6,
@@ -521,7 +721,7 @@
   ]
  },
  {
-  "id": 4,
+  "id": 10,
   "url": "https://www.vccircle.com/pagarbookbacker-triton-investment-advisors-closes-second-fund",
   "title": "PagarBook backer Triton Investment closes second fund",
   "source_id": 6,
@@ -566,7 +766,7 @@
   ]
  },
  {
-  "id": 5,
+  "id": 11,
   "url": "https://inc42.com/buzz/metafin-nets-%e2%82%b9150-cr-from-lightrock-to-expand-rural-solar-financing/",
   "title": "Metafin Nets ₹150 Cr From Lightrock To Expand Rural Solar Financing",
   "source_id": 7,
@@ -620,7 +820,7 @@
   ]
  },
  {
-  "id": 6,
+  "id": 12,
   "url": "https://entrackr.com/snippets/metafin-raises-rs-150-cr-in-series-b-round-led-by-lightrock-12936447",
   "title": "Metafin raises Rs 150 Cr in Series B round led by Lightrock",
   "source_id": 8,
@@ -674,7 +874,7 @@
   ]
  },
  {
-  "id": 7,
+  "id": 13,
   "url": "https://inc42.com/buzz/a91-partners-invests-%e2%82%b9250-cr-in-bergner-india/",
   "title": "A91 Partners Invests ₹250 Cr In Bergner India",
   "source_id": 7,
@@ -728,7 +928,7 @@
   ]
  },
  {
-  "id": 8,
+  "id": 14,
   "url": "https://entrackr.com/snippets/triton-investment-advisors-closes-second-fund-at-rs-275-cr-12936320",
   "title": "Triton Investment Advisors closes second fund at Rs 275 Cr",
   "source_id": 8,
@@ -769,7 +969,7 @@
   ]
  },
  {
-  "id": 9,
+  "id": 15,
   "url": "https://inc42.com/buzz/triton-investment-advisors-closes-second-fund-at-%e2%82%b9275-cr/",
   "title": "Triton Investment Advisors Closes Second Fund At ₹275 Cr",
   "source_id": 7,
@@ -814,7 +1014,7 @@
   ]
  },
  {
-  "id": 10,
+  "id": 16,
   "url": "https://entrackr.com/news/a91-partners-invests-rs-250-cr-in-bergner-india-12936167",
   "title": "A91 Partners invests Rs 250 Cr in Bergner India",
   "source_id": 8,
@@ -870,7 +1070,7 @@
   ]
  },
  {
-  "id": 11,
+  "id": 17,
   "url": "https://entrackr.com/news/traya-raises-54-mn-from-verlinvest-in-series-c-round-12936072",
   "title": "Traya raises $54 Mn from Verlinvest in Series C round",
   "source_id": 8,
@@ -924,7 +1124,7 @@
   ]
  },
  {
-  "id": 12,
+  "id": 18,
   "url": "https://entrackr.com/snippets/healthcare-startup-zoomedo-raises-pre-seed-round-led-by-utkarsh-classes-founders-12934429",
   "title": "Healthcare startup Zoomedo raises pre-seed round led by Utkarsh Classes founders",
   "source_id": 8,
@@ -979,7 +1179,7 @@
   ]
  },
  {
-  "id": 13,
+  "id": 19,
   "url": "https://www.vccircle.com/nabfidto-raise-300-mn-from-brics-backed-bank-as-foreign-funding-touches-new-high",
   "title": "NaBFID to raise $300 mn from BRICS-backed bank as foreign funding touches new high",
   "source_id": 6,
@@ -1006,7 +1206,7 @@
   ]
  },
  {
-  "id": 14,
+  "id": 20,
   "url": "https://www.vccircle.com/bluegreenventures-marks-first-close-of-maiden-fund-invests-in-battery-startup",
   "title": "BlueGreen Ventures marks first close of maiden fund, invests in battery startup",
   "source_id": 6,
@@ -1059,7 +1259,7 @@
   ]
  },
  {
-  "id": 15,
+  "id": 21,
   "url": "https://inc42.com/buzz/house-of-brands-kharesiya-raises-%e2%82%b920-cr-from-faad-nandan-capital/",
   "title": "House Of Brands Kharesiya Raises ₹20 Cr From FAAD, Nandan Capital",
   "source_id": 7,
@@ -1128,7 +1328,7 @@
   ]
  },
  {
-  "id": 16,
+  "id": 22,
   "url": "https://inc42.com/buzz/yu-foods-raises-7-mn-from-capitar-ventures/",
   "title": "Yu Foods Raises $7 Mn From Capitar Ventures",
   "source_id": 7,
@@ -1182,7 +1382,7 @@
   ]
  },
  {
-  "id": 17,
+  "id": 23,
   "url": "https://entrackr.com/snippets/upgrad-invests-rs-38-cr-in-ai-healthcare-startup-lymph-labs-12932265",
   "title": "upGrad invests Rs 38 Cr in AI healthcare startup Lymph Labs",
   "source_id": 8,
@@ -1236,7 +1436,7 @@
   ]
  },
  {
-  "id": 18,
+  "id": 24,
   "url": "https://entrackr.com/snippets/indigo-ventures-invests-in-mukesh-bansal-nuplay-ai-12932267",
   "title": "IndiGo Ventures invests in Mukesh Bansal's NuPlay AI",
   "source_id": 8,
@@ -1290,7 +1490,7 @@
   ]
  },
  {
-  "id": 19,
+  "id": 25,
   "url": "https://entrackr.com/snippets/kharesiya-brands-raises-rs-20-cr-in-maiden-funding-round-12932119",
   "title": "Kharesiya Brands raises Rs 20 Cr in maiden funding round",
   "source_id": 8,
@@ -1331,7 +1531,7 @@
   ]
  },
  {
-  "id": 20,
+  "id": 26,
   "url": "https://inc42.com/buzz/lymph-labs-raises-%e2%82%b938-cr-from-upgrad-to-build-ai-platform-for-doctors/",
   "title": "Lymph Labs Raises ₹38 Cr From upGrad To Build AI Platform For Doctors",
   "source_id": 7,
@@ -1388,7 +1588,7 @@
   ]
  },
  {
-  "id": 21,
+  "id": 27,
   "url": "https://entrackr.com/snippets/pet-care-brand-nootie-raises-rs-113-cr-led-by-kairon-capital-12931691",
   "title": "Pet care brand Nootie raises Rs 11.3 Cr led by Kairon Capital",
   "source_id": 8,
@@ -1446,7 +1646,7 @@
   ]
  },
  {
-  "id": 22,
+  "id": 28,
   "url": "https://inc42.com/buzz/physicswallah-to-buy-stakes-in-college-vidya-teamlease-edtech-for-%e2%82%b9134-cr/",
   "title": "[Update] PhysicsWallah Picks Up 30% Stake In College Vidya For ₹60 Cr",
   "source_id": 7,
@@ -1504,7 +1704,7 @@
   ]
  },
  {
-  "id": 23,
+  "id": 29,
   "url": "https://entrackr.com/exclusive/exclusive-wealthq-raises-rs-22-cr-in-seed-round-led-by-chiratae-ventures-12921429",
   "title": "Exclusive: WealthQ raises Rs 22 Cr in seed round led by Chiratae Ventures",
   "source_id": 8,
@@ -1559,7 +1759,7 @@
   ]
  },
  {
-  "id": 24,
+  "id": 30,
   "url": "https://entrackr.com/snippets/truecaller-to-acquire-ai-voice-assistant-startup-taskgenie-creator-of-hirobin-12921223",
   "title": "Truecaller to acquire AI voice assistant startup TaskGenie, creator of hiRobin",
   "source_id": 8,
@@ -1613,7 +1813,7 @@
   ]
  },
  {
-  "id": 25,
+  "id": 31,
   "url": "https://entrackr.com/news/l-catterton-leads-rs-330-cr-series-c-round-in-supply-chain-startup-prozo-12920489",
   "title": "L Catterton leads Rs 330 Cr Series C round in supply chain startup Prozo",
   "source_id": 8,
@@ -1671,7 +1871,7 @@
   ]
  },
  {
-  "id": 26,
+  "id": 32,
   "url": "https://entrackr.com/news/sugarfit-raises-17-mn-in-series-b-round-led-by-bertelsmann-india-12920433",
   "title": "Sugar.fit raises $17 Mn in Series B round led by Bertelsmann India",
   "source_id": 8,
@@ -1727,7 +1927,7 @@
   ]
  },
  {
-  "id": 27,
+  "id": 33,
   "url": "https://entrackr.com/snippets/plutasai-raises-rs-125-cr-in-seed-round-led-by-next-bharat-ventures-12918659",
   "title": "Plutas.ai raises Rs 12.5 Cr in seed round led by Next Bharat Ventures",
   "source_id": 8,
@@ -1782,7 +1982,7 @@
   ]
  },
  {
-  "id": 28,
+  "id": 34,
   "url": "https://entrackr.com/snippets/incore-semiconductors-raises-series-a-round-from-enrission-india-capital-peak-xv-12917399",
   "title": "InCore Semiconductors raises Series A round from ENRISSION INDIA CAPITAL, Peak XV",
   "source_id": 8,
@@ -1851,7 +2051,7 @@
   ]
  },
  {
-  "id": 29,
+  "id": 35,
   "url": "https://entrackr.com/news/kwality-walls-to-acquire-637-stake-in-go-zero-at-rs-600-cr-valuation-12917180",
   "title": "Kwality Wall’s to acquire 63.7% stake in Go Zero at Rs 600 Cr valuation",
   "source_id": 8,
@@ -1905,7 +2105,7 @@
   ]
  },
  {
-  "id": 30,
+  "id": 36,
   "url": "https://entrackr.com/snippets/physis-capital-leads-39-mn-series-a-round-in-jewellery-brand-jewelbox-12916504",
   "title": "Physis Capital leads $3.9 Mn Series A round in jewellery brand Jewelbox",
   "source_id": 8,
@@ -1961,7 +2161,7 @@
   ]
  },
  {
-  "id": 31,
+  "id": 37,
   "url": "https://entrackr.com/snippets/genworks-health-raises-rs-65-cr-from-existing-investors-and-wipro-ge-healthcare-12914853",
   "title": "GenWorks Health raises Rs 65 Cr from existing investors and Wipro GE Healthcare",
   "source_id": 8,
@@ -2016,7 +2216,7 @@
   ]
  },
  {
-  "id": 32,
+  "id": 38,
   "url": "https://entrackr.com/snippets/spacerelays-raises-rs-858-cr-in-pre-seed-round-led-by-campus-fund-12914544",
   "title": "SpaceRelays raises Rs 8.58 Cr in pre-seed round led by Campus Fund",
   "source_id": 8,
@@ -2069,7 +2269,7 @@
   ]
  },
  {
-  "id": 33,
+  "id": 39,
   "url": "https://entrackr.com/snippets/dynolt-raises-5-mn-in-pre-series-a-round-led-by-transition-vc-12914131",
   "title": "Dynolt raises $5 Mn in pre-Series A round led by Transition VC",
   "source_id": 8,

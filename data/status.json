@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-27T07:23:33+00:00",
+ "generated_at": "2026-12-28T08:19:33+00:00",
  "last_run": {
   "id": 1,
   "trigger": "scheduled",
-  "started_at": "2026-12-27T07:23:28+00:00",
-  "finished_at": "2026-12-27T07:23:33+00:00",
+  "started_at": "2026-12-28T08:19:29+00:00",
+  "finished_at": "2026-12-28T08:19:33+00:00",
   "status": "partial",
   "new_deals": 2,
-  "articles_checked": 3,
+  "articles_checked": 5,
   "errors": [
    "PIB (Press Information Bureau): https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3: HTTP 403"
   ]
@@ -23,31 +23,31 @@
    "url": "https://www.vccircle.com/",
    "category": "news",
    "enabled": 1,
-   "last_scanned_at": "2026-12-27T07:23:30+00:00",
-   "last_status": "ok via page links: 72 items, 0 checked, 0 deals"
+   "last_scanned_at": "2026-12-28T08:19:31+00:00",
+   "last_status": "ok via page links: 72 items, 1 checked, 0 deals"
   },
   {
    "name": "Inc42",
    "url": "https://inc42.com/feed/",
    "category": "news",
    "enabled": 1,
-   "last_scanned_at": "2026-12-27T07:23:32+00:00",
-   "last_status": "ok via feed: 24 items, 2 checked, 1 deals"
+   "last_scanned_at": "2026-12-28T08:19:31+00:00",
+   "last_status": "ok via feed: 24 items, 0 checked, 0 deals"
   },
   {
    "name": "Entrackr",
    "url": "https://entrackr.com/",
    "category": "news",
    "enabled": 1,
-   "last_scanned_at": "2026-12-27T07:23:32+00:00",
-   "last_status": "ok via feed (https://entrackr.com/rss): 50 items, 1 checked, 1 deals"
+   "last_scanned_at": "2026-12-28T08:19:32+00:00",
+   "last_status": "ok via feed (https://entrackr.com/rss): 50 items, 3 checked, 2 deals"
   },
   {
    "name": "PIB (Press Information Bureau)",
    "url": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
    "category": "government",
    "enabled": 1,
-   "last_scanned_at": "2026-12-27T07:23:32+00:00",
+   "last_scanned_at": "2026-12-28T08:19:32+00:00",
    "last_status": "error: https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3: HTTP 403"
   },
   {
@@ -55,8 +55,8 @@
    "url": "https://www.rbi.org.in/pressreleases_rss.xml",
    "category": "government",
    "enabled": 1,
-   "last_scanned_at": "2026-12-27T07:23:33+00:00",
-   "last_status": "ok via feed: 10 items, 0 checked, 0 deals"
+   "last_scanned_at": "2026-12-28T08:19:33+00:00",
+   "last_status": "ok via feed: 10 items, 1 checked, 0 deals"
   }
  ],
  "schedule": "daily at 06:53 IST",
@@ -202,24 +202,24 @@
    "Sumit"
   ],
   "counts": {
-   "No location": {
-    "total": 22,
-    "FDI": 8,
-    "ODI": 0
-   },
    "Kamal": {
-    "total": 7,
-    "FDI": 3,
+    "total": 8,
+    "FDI": 4,
     "ODI": 0
    },
    "Sumit": {
-    "total": 5,
-    "FDI": 0,
+    "total": 6,
+    "FDI": 1,
     "ODI": 0
    },
    "Raghwendra": {
-    "total": 5,
-    "FDI": 0,
+    "total": 6,
+    "FDI": 1,
+    "ODI": 0
+   },
+   "No location": {
+    "total": 22,
+    "FDI": 8,
     "ODI": 0
    },
    "Kuldeep": {
